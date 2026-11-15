@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
-import { projects } from '@/data/projects'
+import { featuredProjects } from '@/data/projects'
 
 function ProjectItem({ project, index, setHoveredProject, hoveredProject }) {
   const isHovered = hoveredProject === project.id
@@ -61,7 +61,7 @@ export function ProjectsPresentation() {
 
       {/* Projects List */}
       <div className="w-full border-b border-white/20">
-        {projects.map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <ProjectItem
             key={project.id}
             project={project}

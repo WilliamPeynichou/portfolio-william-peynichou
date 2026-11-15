@@ -10,17 +10,27 @@ import ClaakeCodePreview from '@/assets/ClaakeCodePreview.webp'
 import RoadNetworkReseau from '@/assets/RoadNetwork-reseau.webp'
 import RoadNetworkApprentissage from '@/assets/RoadNetwork-apprentissage.webp'
 import RoadNetworkComparaison from '@/assets/RoadNetwork-comparaison.webp'
+import RugbyInjuryDashboard from '@/assets/RugbyInjury-dashboard.webp'
+import RugbyInjuryMethodologie from '@/assets/RugbyInjury-methodologie.webp'
 
-const projectOrder = [
+// Projets mis en avant : data science et ingénierie IA (ordre d'affichage).
+const featuredOrder = [
   'at-ifit',
-  'claake-code',
-  'trouvetaboite',
+  'rugby-injury-predict',
+  'road-network',
   'fiscalia',
   'commis',
-  'mars-ia',
-  'portfolio',
-  'road-network',
+  'claake-code',
 ]
+
+// Projets full stack / front, relégués dans les archives.
+const archivedOrder = [
+  'trouvetaboite',
+  'portfolio',
+  'mars-ia',
+]
+
+const projectOrder = [...featuredOrder, ...archivedOrder]
 
 export const projects = [
   {
@@ -55,6 +65,21 @@ export const projects = [
     technologies: ["Python 3.14", "Matplotlib", "Q-learning", "BFS", "pytest", "ruff"],
     githubLink: "https://github.com/WilliamPeynichou/Matplotlib",
     gallery: [RoadNetworkReseau, RoadNetworkApprentissage, RoadNetworkComparaison]
+  },
+  {
+    id: 10,
+    slug: 'rugby-injury-predict',
+    title: "RugbyInjuryPredict",
+    type: "Data science · Machine learning · Top 14",
+    year: "2026",
+    image: RugbyInjuryDashboard,
+    description: {
+      fr: "RugbyInjuryPredict étudie le risque de blessure d'un joueur de Top 14 à sa prochaine titularisation, selon son poste et le nombre de matchs enchaînés. La question est traitée par poste, jamais par joueur : la blessure est une donnée de santé (RGPD art. 9), le projet ne publie aucune donnée nominative.\n\nLe pipeline va de bout en bout : collecte polie et rejouable de sources publiques, lac brut immuable, entrepôt en étoile (DuckDB + dbt, 34 modèles), résolution d'entités (Splink), table d'apprentissage sans fuite temporelle, modèles (Poisson, hazard en temps discret, hiérarchique bayésien PyMC, gradient boosting calibré avec SHAP), suivi MLflow, puis API FastAPI et tableau de bord Next.js.\n\nAucune base publique de blessures du Top 14 n'existe : le label est reconstruit à partir de signaux croisés (sortie précoce d'un titulaire puis absence d'au moins 2 matchs), avec un score de confiance — 395 événements sur 3 saisons.\n\nLe projet assume ses limites : le pouvoir prédictif est faible et l'incidence observée par poste (de 14 à 32 blessures / 1 000 h) est le résultat fiable. Deux erreurs de méthode ont été trouvées par des vérifications systématiques (fuite par l'exposition, minutes de jeu mal prises pour une exposition), corrigées et documentées plutôt que cachées.",
+      en: "RugbyInjuryPredict studies the injury risk of a Top 14 player at his next start, depending on his position and the number of consecutive matches played. The question is handled by position, never by player: an injury is health data (GDPR art. 9), so the project publishes no personal data.\n\nThe pipeline is end to end: polite and replayable collection from public sources, an immutable raw lake, a star-schema warehouse (DuckDB + dbt, 34 models), entity resolution (Splink), a leak-free training table, models (Poisson, discrete-time hazard, PyMC hierarchical Bayesian, calibrated gradient boosting with SHAP), MLflow tracking, then a FastAPI API and a Next.js dashboard.\n\nNo public Top 14 injury database exists: the label is rebuilt from cross signals (a starter leaving early, then missing at least 2 matches), with a confidence score — 395 events over 3 seasons.\n\nThe project owns its limits: predictive power is weak, and the observed incidence by position (14 to 32 injuries / 1,000 h) is the reliable result. Two methodology errors were caught by systematic checks (exposure leakage, playing minutes mistaken for exposure), fixed and documented rather than hidden."
+    },
+    technologies: ["Python 3.12", "Polars", "DuckDB", "dbt", "Dagster", "Splink", "PyMC", "scikit-learn", "SHAP", "MLflow", "FastAPI", "Next.js", "pytest", "mypy"],
+    githubLink: "https://github.com/WilliamPeynichou/RugbyInjuryPredict",
+    gallery: [RugbyInjuryDashboard, RugbyInjuryMethodologie]
   },
   {
     id: 0,
@@ -179,3 +204,8 @@ export const projects = [
     gallery: []
   }
 ].sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug))
+
+// Toutes les pages projet restent accessibles via `projects` ; l'accueil n'affiche
+// que les projets data science / IA, les autres vivent dans les archives.
+export const featuredProjects = projects.filter(p => featuredOrder.includes(p.slug))
+export const archivedProjects = projects.filter(p => archivedOrder.includes(p.slug))

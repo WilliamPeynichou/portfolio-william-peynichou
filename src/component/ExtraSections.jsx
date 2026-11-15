@@ -61,8 +61,8 @@ export function ArchivesSection() {
         </h2>
         <p className="text-xl text-gray-400 font-light max-w-2xl">
           {language === 'fr'
-            ? "Une collection complète de tous mes projets, expériences et contributions open source au fil des années."
-            : "A comprehensive collection of all my projects, experiments, and open source contributions over the years."}
+            ? "Mes projets full stack et front-end, en dehors de mon axe actuel : la data science et l’ingénierie IA."
+            : "My full stack and front-end projects, outside my current focus: data science and AI engineering."}
         </p>
         
         <Link 

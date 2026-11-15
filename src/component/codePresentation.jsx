@@ -44,7 +44,7 @@ const WilliamPeynichou = () => {
       'HTML', 'CSS', 'WebSocket',
     ],
     projects: [
-      'At Ifit — sports data science', 'Claake Code — AI development'
+      'At Ifit — sports data science', 'RugbyInjuryPredict — injury risk ML', 'Claake Code — AI development'
     ],
     tools: [
       'Cursor', 'Figma', 'Illustrator', 'Lightroom',

@@ -17,6 +17,7 @@ const Commis = lazy(() => import('./component/pages/Commis'))
 const Fiscalia = lazy(() => import('./component/pages/Fiscalia'))
 const ClaakeCode = lazy(() => import('./component/pages/ClaakeCode'))
 const RoadNetwork = lazy(() => import('./component/pages/RoadNetwork'))
+const RugbyInjuryPredict = lazy(() => import('./component/pages/RugbyInjuryPredict'))
 const PortfolioProject = lazy(() => import('./component/pages/PortfolioProject'))
 const MarsIA = lazy(() => import('./component/pages/MarsIA'))
 const AiCodePipeline = lazy(() => import('./component/pages/AiCodePipeline'))
@@ -46,6 +47,7 @@ function App() {
           <Route path="/veille" element={<Veille />} />
           <Route path="/project/claake-code" element={<ClaakeCode />} />
           <Route path="/project/road-network" element={<RoadNetwork />} />
+          <Route path="/project/rugby-injury-predict" element={<RugbyInjuryPredict />} />
           <Route path="/project/trouvetaboite" element={<TrouveTaBoite />} />
           <Route path="/project/at-ifit" element={<ProjetAtIfit />} />
           <Route path="/project/commis" element={<Commis />} />

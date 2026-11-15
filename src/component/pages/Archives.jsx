@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
-import { projects } from '@/data/projects'
+import { archivedProjects } from '@/data/projects'
 import Header from '../layout/header'
 import Footer from '../layout/footer'
 
@@ -12,7 +12,7 @@ function Archives() {
     window.scrollTo(0, 0)
   }, [])
 
-  const archive = [...projects].sort((a, b) => Number.parseInt(b.year) - Number.parseInt(a.year))
+  const archive = [...archivedProjects].sort((a, b) => Number.parseInt(b.year) - Number.parseInt(a.year))
 
   return (
     <div className="min-h-screen bg-black text-white font-sans">
@@ -21,7 +21,9 @@ function Archives() {
         <div className="flex flex-col gap-4 mb-12">
           <h1 className="text-6xl md:text-8xl font-light tracking-tighter">Archives</h1>
           <p className="text-xl text-gray-400 font-light max-w-2xl">
-            {language === 'fr' ? 'Tous mes projets présentés sur ce site.' : 'All my projects featured on this site.'}
+            {language === 'fr'
+              ? 'Mes projets full stack et front-end, en dehors de mon axe actuel : data science et ingénierie IA.'
+              : 'My full stack and front-end projects, outside my current focus: data science and AI engineering.'}
           </p>
         </div>
         <div className="w-full border-t border-white/20">
