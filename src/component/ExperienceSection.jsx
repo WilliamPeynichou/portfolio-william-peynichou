@@ -8,7 +8,6 @@ const content = {
       {
         role: 'Data Scientist',
         company: 'Caisse d’Épargne',
-        detail: 'Apprentissage',
       },
       {
         role: 'Développeur Full Stack',
@@ -27,7 +26,6 @@ const content = {
       {
         role: 'Data Scientist',
         company: 'Caisse d’Épargne',
-        detail: 'Apprenticeship',
       },
       {
         role: 'Full Stack Developer',

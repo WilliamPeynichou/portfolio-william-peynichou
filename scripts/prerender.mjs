@@ -23,8 +23,8 @@ const TODAY = new Date().toISOString().slice(0, 10)
 
 const PERSON = {
   name: 'William Peynichou',
-  jobTitle: 'Data Scientist en apprentissage',
-  jobTitleEn: 'Data Scientist apprentice',
+  jobTitle: 'Data Scientist / AI Engineer (Harness et Inference Learning)',
+  jobTitleEn: 'Data Scientist / AI Engineer (Harness & Inference Learning)',
   email: 'williampeynichou@gmail.com',
   location: 'Bordeaux, France',
   github: 'https://github.com/WilliamPeynichou',
@@ -32,7 +32,7 @@ const PERSON = {
 }
 
 const HOME_DESCRIPTION =
-  'William Peynichou, Data Scientist en apprentissage à la Caisse d’Épargne et en master Big Data & IA à Sup de Vinci, avec un background de développeur full stack. Projets de data science, machine learning et ingénierie IA.'
+  'William Peynichou, Data Scientist / AI Engineer (Harness et Inference Learning), en master Big Data & IA à Sup de Vinci, avec un background de développeur full stack. Projets de data science, machine learning et ingénierie IA.'
 
 // ---------------------------------------------------------------------------
 // Chargement des données via Vite (gère l'alias @ et les imports d'images)
@@ -108,13 +108,13 @@ const personNode = {
   ],
   hasOccupation: {
     '@type': 'Occupation',
-    name: 'Data Scientist',
+    name: 'Data Scientist / AI Engineer',
     occupationLocation: { '@type': 'City', name: 'Bordeaux' },
-    skills: 'Data science, machine learning, ingénierie IA, RAG, agents IA, Python, développement full stack',
+    skills: 'Data science, machine learning, ingénierie IA, Harness, Inference Learning, RAG, agents IA, Python, développement full stack',
   },
   knowsAbout: [
     'Data science', 'Machine learning', 'Statistique bayésienne', 'Apprentissage par renforcement',
-    'Ingénierie IA', 'Agents IA', 'RAG', 'Python', 'scikit-learn', 'PyMC', 'dbt', 'DuckDB',
+    'Ingénierie IA', 'Harness', 'Inference Learning', 'Agents IA', 'RAG', 'Python', 'scikit-learn', 'PyMC', 'dbt', 'DuckDB',
     'React', 'Node.js', 'Développement full stack',
   ],
   sameAs: [PERSON.github, PERSON.linkedin],
@@ -159,8 +159,8 @@ function homeBody({ featuredProjects, workflows }) {
   return `${nav}
 <main>
 <header>
-<h1>${esc(PERSON.name)} — Data Scientist &amp; ingénieur IA</h1>
-<p>Data Scientist en apprentissage à la Caisse d’Épargne, en master Big Data &amp; IA à Sup de Vinci, avec un background de développeur full stack (L’Atelier, Lead Dev sur l’appel à projets MarsAI, remporté). Je conçois des projets de data science, de machine learning et d’ingénierie IA, en particulier appliqués au sport.</p>
+<h1>${esc(PERSON.name)} — Data Scientist / AI Engineer (Harness et Inference Learning)</h1>
+<p>Data Scientist / AI Engineer (Harness et Inference Learning) à la Caisse d’Épargne et en master Big Data &amp; IA à Sup de Vinci, avec un background de développeur full stack (L’Atelier, Lead Dev sur l’appel à projets MarsAI, remporté). Je conçois des projets de data science, de machine learning et d’ingénierie IA, en particulier appliqués au sport.</p>
 </header>
 <section id="projets">
 <h2>Projets sélectionnés — data science et IA</h2>
@@ -177,7 +177,7 @@ ${workflows.map(w => `<li><a href="/workflow/${w.slug}"><strong>${esc(w.title)}<
 <section id="experience">
 <h2>Expériences</h2>
 <ul>
-<li><strong>Data Scientist</strong> — Caisse d’Épargne (apprentissage)</li>
+<li><strong>Data Scientist</strong> — Caisse d’Épargne</li>
 <li><strong>Développeur Full Stack</strong> — L’Atelier (Lead Dev sur l’appel à projets MarsAI, remporté)</li>
 </ul>
 <h2>Formation</h2>
@@ -278,7 +278,7 @@ function buildRoutes(data) {
 
   routes.push({
     path: '/',
-    title: 'William Peynichou — Data Scientist & ingénieur IA | Portfolio',
+    title: 'William Peynichou — Data Scientist / AI Engineer (Harness et Inference Learning) | Portfolio',
     description: HOME_DESCRIPTION,
     body: homeBody({ featuredProjects, workflows }),
     priority: '1.0',
@@ -457,7 +457,7 @@ function buildRoutes(data) {
   routes.push({
     path: '/contact',
     title: 'Contact | William Peynichou',
-    description: 'Contacter William Peynichou, Data Scientist en apprentissage et ingénieur IA basé à Bordeaux.',
+    description: 'Contacter William Peynichou, Data Scientist / AI Engineer (Harness et Inference Learning) basé à Bordeaux.',
     body: simpleBody('Contact', `Pour un projet, une opportunité en data science ou en IA : ${PERSON.email}.`),
     priority: '0.6',
     schema: {
@@ -564,9 +564,10 @@ function llms({ featuredProjects, archivedProjects, workflows }) {
 
 > ${HOME_DESCRIPTION}
 
-William Peynichou (Bordeaux, France) se positionne sur la data science et l’ingénierie IA, avec un background de développeur full stack.
+William Peynichou (Bordeaux, France) est Data Scientist / AI Engineer (Harness et Inference Learning), avec un background de développeur full stack.
 
-- Poste : Data Scientist en apprentissage — Caisse d’Épargne
+- Profil : Data Scientist / AI Engineer (Harness et Inference Learning)
+- Poste : Data Scientist — Caisse d’Épargne
 - Expérience : Développeur Full Stack — L’Atelier (Lead Dev sur l’appel à projets MarsAI, remporté)
 - Formation : Master Big Data & IA — Sup de Vinci
 - Contact : ${PERSON.email}
@@ -609,7 +610,7 @@ English: ${p.description.en}
 
 > ${HOME_DESCRIPTION}
 
-Data Scientist en apprentissage à la Caisse d’Épargne, en master Big Data & IA à Sup de Vinci. Ancien développeur full stack à L’Atelier, où il a été Lead Dev sur l’appel à projets MarsAI (remporté). Basé à Bordeaux. Contact : ${PERSON.email} · ${PERSON.github} · ${PERSON.linkedin}
+Data Scientist / AI Engineer (Harness et Inference Learning) à la Caisse d’Épargne, en master Big Data & IA à Sup de Vinci. Ancien développeur full stack à L’Atelier, où il a été Lead Dev sur l’appel à projets MarsAI (remporté). Basé à Bordeaux. Contact : ${PERSON.email} · ${PERSON.github} · ${PERSON.linkedin}
 
 # Projets
 
