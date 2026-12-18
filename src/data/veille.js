@@ -185,8 +185,8 @@ export const veilleCategories = [
       },
       {
         name: 'Claake Code',
-        handle: 'claakecode-web.vercel.app',
-        url: 'https://claakecode-web.vercel.app/',
+        handle: 'claake.com',
+        url: 'https://claake.com/',
         note: {
           fr: 'IDE pour apprendre à comprendre et gérer l’IA. Fonctionne avec les abonnements de base.',
           en: 'IDE to learn how to understand and manage AI. Works with standard subscriptions.',

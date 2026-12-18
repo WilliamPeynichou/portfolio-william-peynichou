@@ -227,7 +227,12 @@ function ClaakeCode() {
                 <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-mono transition-all">
                   <ExternalLink size={16} />
-                  claakecode-web.vercel.app
+                  claake.com
+                </a>
+                <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-mono transition-all">
+                  <ExternalLink size={16} />
+                  GitHub
                 </a>
               </div>
             </div>
