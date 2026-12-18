@@ -45,7 +45,7 @@ export function ProjectsPresentation() {
   const [hoveredProject, setHoveredProject] = useState(null)
 
   return (
-    <section className="relative min-h-screen bg-black text-white py-32 z-20">
+    <section id="projets" className="relative min-h-screen bg-black text-white py-32 z-20">
 
       {/* Header Section */}
       <div className="max-w-7xl mx-auto px-4 md:px-12 mb-24">

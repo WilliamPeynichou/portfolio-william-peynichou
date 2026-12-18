@@ -10,7 +10,7 @@ const sectionPages = {
   '/contact': { fr: ['Contact', 'Une idée de projet ? Contactez William Peynichou.'], en: ['Contact', 'Have a project in mind? Contact William Peynichou.'] },
   '/photography': { fr: ['Photographie', 'Galerie photo de William Peynichou.'], en: ['Photography', 'Photography gallery by William Peynichou.'] },
   '/veille': { fr: ['Veille & recommandations', 'Les créateurs, comptes, sites et outils que je suis sur le développement et l’IA.'], en: ['Insights & recommendations', 'The creators, accounts, sites and tools I follow on development and AI.'] },
-  '/archives': { fr: ['Archives', 'Tous les projets de développement de William Peynichou.'], en: ['Archives', 'All development projects by William Peynichou.'] },
+  '/archives': { fr: ['Archives', 'Projets full stack et front-end de William Peynichou.'], en: ['Archives', 'Full stack and front-end projects by William Peynichou.'] },
 }
 
 function setMeta(selector, attributes, content) {
@@ -40,7 +40,9 @@ export default function PageMetadata() {
         ? 'William Peynichou, Data Scientist en apprentissage passionné de développement et d’IA. At Ifit : data science appliquée au sport.'
         : 'William Peynichou, a Data Scientist apprentice passionate about development and AI. At Ifit: sports data science.')
     const url = `${ORIGIN}${pathname === '/' ? '/' : pathname}`
-    const fullTitle = `${title} — William Peynichou`
+    const fullTitle = pathname === '/'
+      ? (language === 'fr' ? 'William Peynichou — Data Scientist & ingénieur IA | Portfolio' : 'William Peynichou — Data Scientist & AI engineer | Portfolio')
+      : `${title} — William Peynichou`
 
     document.title = fullTitle
     document.documentElement.lang = language
