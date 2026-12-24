@@ -17,7 +17,7 @@ function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) 
         {/* Title & Index */}
         <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8 w-full md:w-auto">
           <div className="flex items-center gap-4">
-            <span className="text-sm font-mono text-gray-500">
+            <span className="text-sm font-mono text-gray-400">
               {String(index + 1).padStart(2, '0')}
             </span>
             <h3 className={`text-3xl md:text-6xl font-light tracking-tight transition-all duration-500 ${isHovered ? 'translate-x-4 text-white' : 'text-gray-400'}`}>
@@ -27,7 +27,7 @@ function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) 
           
           {/* Mobile Only: Preview & Type */}
           <div className="md:hidden w-full mt-4 space-y-2">
-            <div className="flex justify-between items-center text-sm text-gray-500 mt-2">
+            <div className="flex justify-between items-center text-sm text-gray-400 mt-2">
               <span className="uppercase tracking-widest">{workflow.type}</span>
               <span className="font-mono">{workflow.year}</span>
             </div>
@@ -36,10 +36,10 @@ function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) 
 
         {/* Desktop Metadata */}
         <div className="hidden md:flex items-center gap-8 md:gap-16">
-          <span className="text-sm font-medium text-gray-500 uppercase tracking-widest">
+          <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">
             {workflow.type}
           </span>
-          <span className="text-sm font-mono text-gray-500">
+          <span className="text-sm font-mono text-gray-400">
             {workflow.year}
           </span>
         </div>
@@ -56,7 +56,7 @@ export function WorkflowSection() {
     <section className="relative bg-black text-white py-32 z-20">
       {/* Header Section */}
       <div className="max-w-7xl mx-auto px-4 md:px-12 mb-24">
-        <h2 className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-wider">
+        <h2 className="text-sm font-mono text-gray-400 mb-4 uppercase tracking-wider">
           {language === 'fr' ? 'Automatisations & IA' : 'Automation & AI'}
         </h2>
         <p className="text-2xl md:text-3xl max-w-2xl font-light leading-relaxed text-gray-300">

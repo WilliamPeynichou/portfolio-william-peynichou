@@ -58,7 +58,7 @@ function VeilleSection() {
             <Link key={item.to} to={item.to}
               className="group flex flex-col gap-4 p-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#910aff]/50 transition-all duration-300">
               <div className="flex justify-between items-center">
-                <span className="text-xs font-mono text-gray-500">{item.date}</span>
+                <span className="text-xs font-mono text-gray-400">{item.date}</span>
                 <span className="w-2 h-2 rounded-full bg-[#910aff] opacity-50 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="flex flex-col gap-2">

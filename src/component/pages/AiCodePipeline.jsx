@@ -1,79 +1,20 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { workflows } from '@/data/workflows'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
-
-function TitleOpener({ title, titleOpacity }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split('').map((char, index) => {
-        if (index < iteration) return title[index]
-        return chars[Math.floor(Math.random() * chars.length)]
-      }).join(''))
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-6xl md:text-[10rem] font-bold tracking-tighter text-white text-center leading-none cursor-default"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4">
-        AI Pipeline / Developer Tool
-      </p>
-    </div>
-  )
-}
+import ProjectOpener from '@/component/ProjectOpener'
 
 function AiCodePipeline() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [titleOpacity, setTitleOpacity] = useState(1)
 
   const workflow = workflows.find(w => w.slug === 'ai-code-pipeline')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!workflow) navigate('/')
   }, [workflow, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const progress = Math.min(window.scrollY / window.innerHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   if (!workflow) return null
 
@@ -82,23 +23,14 @@ function AiCodePipeline() {
       <Header />
 
       {/* Hero */}
-      <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-        <TitleOpener title="AI CODE PIPELINE" titleOpacity={titleOpacity} />
-        {scrollProgress < 0.5 && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        )}
-      </div>
+      <ProjectOpener title="AI CODE PIPELINE" subtitle="AI Pipeline / Developer Tool" size="text-6xl md:text-[10rem]" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
 
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 ← {language === 'fr' ? 'Retour' : 'Back'}
               </Link>
             </div>
@@ -111,14 +43,14 @@ function AiCodePipeline() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                     {language === 'fr' ? 'Année' : 'Year'}
-                  </h3>
+                  </h2>
                   <p className="text-lg">{workflow.year}</p>
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {workflow.technologies?.map((tech, i) => (
                       <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-sm">{tech}</span>
@@ -127,7 +59,7 @@ function AiCodePipeline() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">GitHub</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">GitHub</h2>
                   <a
                     href={workflow.githubUrl}
                     target="_blank"
@@ -140,9 +72,9 @@ function AiCodePipeline() {
               </div>
 
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">
                   {language === 'fr' ? 'À propos' : 'About'}
-                </h3>
+                </h2>
                 <p className="text-gray-300 leading-relaxed text-xl font-light whitespace-pre-line">
                   {workflow.description?.[language] || workflow.description?.['en']}
                 </p>

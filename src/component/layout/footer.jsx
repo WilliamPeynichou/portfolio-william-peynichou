@@ -35,7 +35,7 @@ function Footer() {
           </div>
         </div>
         
-        <div className="flex justify-between items-end border-t border-gray-800 pt-8 mt-8 text-sm text-gray-500">
+        <div className="flex justify-between items-end border-t border-gray-800 pt-8 mt-8 text-sm text-gray-400">
           <div>©2026 William Peynichou</div>
           <div>{content[language].location}</div>
         </div>

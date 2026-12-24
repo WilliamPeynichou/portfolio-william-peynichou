@@ -1,0 +1,207 @@
+// Profil affiché sur le site et lu par le pré-rendu. Les faits viennent des CV de public/cv.
+export const profile = {
+  name: 'William Peynichou',
+  email: 'williampeynichou@gmail.com',
+  github: 'https://github.com/WilliamPeynichou',
+  linkedin: 'https://www.linkedin.com/in/william-peynichou-b8b925180/',
+  cv: {
+    fr: '/cv/CV_William_Peynichou_FR.pdf',
+    en: '/cv/CV_William_Peynichou_EN.pdf',
+  },
+  fr: {
+    title: 'Ingénieur IA, systèmes d’inférence et backend',
+    current: 'Data Scientist & Ingénieur IA au pôle Audit de la Caisse d’Épargne, à Bordeaux',
+    pitch: 'Je construis des agents, des pipelines de données et les interfaces qui vont avec, en Python, TypeScript et Rust.',
+    metaDescription: 'Ingénieur IA et Data Scientist à Bordeaux. Créateur de Claake Code, un IDE open source pour agents de code. Projets d’agents IA, de RAG et de machine learning.',
+    summary: [
+      'Ingénieur IA et développeur full stack, spécialisé dans les systèmes d’inférence LLM, le routage multi-modèles et les architectures agentiques.',
+      'Créateur de Claake Code, un IDE open source qui orchestre des agents de code sur 7 fournisseurs de modèles, et auteur d’une étude publiée sur Zenodo sur l’apprentissage en temps d’inférence.',
+      'Data Scientist et Ingénieur IA au pôle Audit de la Caisse d’Épargne, je prépare un Mastère Big Data & IA à Sup de Vinci.',
+    ],
+    languages: 'Français (langue maternelle), anglais (bilingue, C2)',
+    interests: 'Football, cyclisme, alpinisme, ski freeride',
+    proofs: [
+      { value: '100+', label: 'versions publiées de Claake Code', to: '/project/claake-code' },
+      { value: '−89 %', label: 'de collisions dans RoadNetwork', to: '/project/road-network' },
+      { value: '1 000+', label: 'utilisateurs par mois sur TrouveTaBoite', to: '/project/trouvetaboite' },
+    ],
+    experiences: [
+      {
+        id: 'caisse-epargne',
+        period: '2026 – 2027',
+        role: 'Data Scientist & Ingénieur IA, pôle Audit',
+        place: 'Caisse d’Épargne Aquitaine Poitou-Charentes, Bordeaux',
+        points: [
+          'Migration de workflows Alteryx vers des pipelines Python de production, sur machines virtuelles.',
+          'Chaîne de mise en production du code : orchestration, CI/CD, typage strict (mypy), tests (pytest) et contrôle qualité (ruff).',
+          'Traitement de gros volumes avec dbt, Oracle et Apache Kylin, et tableaux de bord Power BI pour l’audit interne.',
+        ],
+      },
+      {
+        id: 'publication',
+        period: 'Nov. 2026',
+        role: 'RLM Harnesses and Inference-Time Learning',
+        place: 'Étude publiée sur Zenodo',
+        link: 'https://doi.org/10.5281/zenodo.24391172',
+        points: [
+          'Comparaison entre une boucle de chat à outils et un environnement Python persistant : un niveau pilote d’ARC-AGI-3 résolu en 13 coups au lieu de 15.',
+          'Analyse de 30 jours d’utilisation réelle, avec les limites de la méthode documentées.',
+        ],
+      },
+      {
+        id: 'atelier',
+        period: 'Sept. 2024 – Sept. 2026',
+        role: 'Développeur Full Stack & Intégrateur IA',
+        place: 'L’Atelier, Bordeaux',
+        points: [
+          'Co-lead technique sur l’appel à projets Marsilia, remporté : architecture React et Node.js, coordination d’équipe, revues de code.',
+          'Interfaces interactives (React, Next.js, Three.js) et intégration de workflows IA.',
+          'RAG basé sur Markdown et API REST (Node.js, PHP, FastAPI), avec Docker et CI/CD.',
+          'Cours de formation interne sur l’IA pour les collaborateurs.',
+        ],
+      },
+    ],
+    education: [
+      { period: '2026 – 2028', title: 'Mastère Big Data & Intelligence Artificielle', place: 'Sup de Vinci, Bordeaux' },
+      { period: '2025', title: 'Certification Claude Architect', place: 'Anthropic' },
+      { period: '2023 – 2024', title: 'Diplôme de Développeur Web', place: 'La Plateforme, Bordeaux' },
+      { period: '2021 – 2022', title: 'Bachelor Marketing Commercial', place: 'ISCOD, Bordeaux' },
+    ],
+  },
+  en: {
+    title: 'AI Engineer, inference systems and backend',
+    current: 'Data Scientist & AI Engineer in the Audit unit at Caisse d’Épargne, Bordeaux',
+    pitch: 'I build agents, data pipelines and the interfaces around them, in Python, TypeScript and Rust.',
+    metaDescription: 'AI Engineer and Data Scientist in Bordeaux. Author of Claake Code, an open-source IDE for coding agents. AI agents, RAG and machine learning projects.',
+    summary: [
+      'AI Engineer and full-stack developer, specializing in LLM inference systems, multi-provider model routing and agentic architectures.',
+      'Author of Claake Code, an open-source IDE that orchestrates coding agents across 7 model providers, and of a study on inference-time learning published on Zenodo.',
+      'Data Scientist and AI Engineer in the Audit unit at Caisse d’Épargne, currently studying for a master’s in Big Data & AI at Sup de Vinci.',
+    ],
+    languages: 'French (native), English (bilingual, C2)',
+    interests: 'Football, cycling, mountaineering, freeride skiing',
+    proofs: [
+      { value: '100+', label: 'Claake Code releases', to: '/project/claake-code' },
+      { value: '−89%', label: 'collisions in RoadNetwork', to: '/project/road-network' },
+      { value: '1,000+', label: 'monthly users on TrouveTaBoite', to: '/project/trouvetaboite' },
+    ],
+    experiences: [
+      {
+        id: 'caisse-epargne',
+        period: '2026 – 2027',
+        role: 'Data Scientist & AI Engineer, Audit unit',
+        place: 'Caisse d’Épargne Aquitaine Poitou-Charentes, Bordeaux',
+        points: [
+          'Migrated Alteryx workflows to production Python pipelines running on virtual machines.',
+          'Built the release chain for production code: orchestration, CI/CD, strict typing (mypy), tests (pytest) and quality checks (ruff).',
+          'Processed large datasets with dbt, Oracle and Apache Kylin, and built Power BI dashboards for internal audit.',
+        ],
+      },
+      {
+        id: 'publication',
+        period: 'Nov. 2026',
+        role: 'RLM Harnesses and Inference-Time Learning',
+        place: 'Study published on Zenodo',
+        link: 'https://doi.org/10.5281/zenodo.24391172',
+        points: [
+          'Compared a tool-calling chat loop with a persistent Python runtime: an ARC-AGI-3 pilot level solved in 13 moves instead of 15.',
+          'Analyzed 30 days of real use, with the limits of the method documented.',
+        ],
+      },
+      {
+        id: 'atelier',
+        period: 'Sept. 2024 – Sept. 2026',
+        role: 'Full Stack Developer & AI Integrator',
+        place: 'L’Atelier, Bordeaux',
+        points: [
+          'Technical co-lead on the winning Marsilia project proposal: React and Node.js architecture, team coordination, code reviews.',
+          'Interactive interfaces (React, Next.js, Three.js) and AI workflow integration.',
+          'Markdown-based RAG and REST APIs (Node.js, PHP, FastAPI), with Docker and CI/CD.',
+          'Internal AI training courses for team members.',
+        ],
+      },
+    ],
+    education: [
+      { period: '2026 – 2028', title: 'Master’s in Big Data & Artificial Intelligence', place: 'Sup de Vinci, Bordeaux' },
+      { period: '2025', title: 'Claude Architect certification', place: 'Anthropic' },
+      { period: '2023 – 2024', title: 'Web Developer Diploma', place: 'La Plateforme, Bordeaux' },
+      { period: '2021 – 2022', title: 'Bachelor’s in Commercial Marketing', place: 'ISCOD, Bordeaux' },
+    ],
+  },
+}
+
+// Chaque compétence renvoie aux projets et postes où elle a servi (slug de projet ou id d'expérience).
+export const skillGroups = [
+  {
+    title: { fr: 'Agents et LLM', en: 'Agents & LLMs' },
+    skills: [
+      { name: { fr: 'Routage multi-modèles', en: 'Multi-model routing' }, usedIn: ['claake-code'] },
+      { name: 'Agent harness', usedIn: ['claake-code', 'publication'] },
+      { name: 'Tool calling', usedIn: ['claake-code', 'at-ifit', 'publication'] },
+      { name: 'Multi-agents', usedIn: ['claake-code'] },
+      { name: 'MCP', usedIn: ['claake-code'] },
+      { name: 'Inference-time learning', usedIn: ['publication'] },
+      { name: 'Benchmarks', usedIn: ['claake-code', 'publication'] },
+      { name: 'Claude API', usedIn: ['claake-code', 'fiscalia', 'at-ifit', 'commis'] },
+      { name: 'OpenAI API', usedIn: ['claake-code'] },
+      { name: 'Gemini API', usedIn: ['claake-code'] },
+      { name: 'Mistral API', usedIn: ['claake-code', 'at-ifit'] },
+    ],
+  },
+  {
+    title: { fr: 'Data, ML et RAG', en: 'Data, ML & RAG' },
+    skills: [
+      { name: 'Python', usedIn: ['caisse-epargne', 'claake-code', 'rugby-injury-predict', 'at-ifit', 'road-network'] },
+      { name: 'RAG', usedIn: ['fiscalia', 'commis', 'atelier'] },
+      { name: 'pgvector', usedIn: ['fiscalia', 'commis'] },
+      { name: 'scikit-learn', usedIn: ['rugby-injury-predict', 'at-ifit'] },
+      { name: 'PyMC', usedIn: ['rugby-injury-predict'] },
+      { name: 'Polars', usedIn: ['rugby-injury-predict'] },
+      { name: 'DuckDB', usedIn: ['rugby-injury-predict'] },
+      { name: 'dbt', usedIn: ['caisse-epargne', 'rugby-injury-predict'] },
+      { name: 'MLflow', usedIn: ['rugby-injury-predict'] },
+      { name: 'Power BI', usedIn: ['caisse-epargne'] },
+      { name: 'Oracle', usedIn: ['caisse-epargne'] },
+      { name: 'Apache Kylin', usedIn: ['caisse-epargne'] },
+      { name: 'Alteryx', usedIn: ['caisse-epargne'] },
+    ],
+  },
+  {
+    title: { fr: 'Backend et API', en: 'Backend & APIs' },
+    skills: [
+      { name: 'Rust', usedIn: ['claake-code'] },
+      { name: 'FastAPI', usedIn: ['rugby-injury-predict', 'atelier'] },
+      { name: 'Node.js', usedIn: ['at-ifit', 'commis', 'trouvetaboite', 'atelier'] },
+      { name: 'Express', usedIn: ['at-ifit', 'commis', 'trouvetaboite'] },
+      { name: 'PostgreSQL', usedIn: ['fiscalia', 'commis', 'trouvetaboite'] },
+      { name: 'OAuth2 / JWT', usedIn: ['fiscalia', 'at-ifit'] },
+      { name: 'PHP', usedIn: ['atelier'] },
+      { name: 'Laravel', usedIn: ['atelier'] },
+      { name: 'Symfony', usedIn: ['atelier'] },
+    ],
+  },
+  {
+    title: { fr: 'Frontend', en: 'Frontend' },
+    skills: [
+      { name: 'React', usedIn: ['claake-code', 'fiscalia', 'at-ifit', 'commis', 'trouvetaboite', 'atelier'] },
+      { name: 'TypeScript', usedIn: ['claake-code', 'commis'] },
+      { name: 'Next.js', usedIn: ['rugby-injury-predict', 'fiscalia', 'atelier'] },
+      { name: 'Tailwind CSS', usedIn: ['at-ifit', 'commis', 'trouvetaboite'] },
+      { name: 'shadcn/ui', usedIn: ['atelier'] },
+      { name: 'Three.js', usedIn: ['atelier'] },
+      { name: 'Anime.js', usedIn: ['atelier'] },
+    ],
+  },
+  {
+    title: { fr: 'DevOps et qualité', en: 'DevOps & quality' },
+    skills: [
+      { name: 'Docker', usedIn: ['fiscalia', 'atelier'] },
+      { name: 'CI/CD', usedIn: ['caisse-epargne', 'claake-code', 'trouvetaboite', 'atelier'] },
+      { name: 'pytest', usedIn: ['caisse-epargne', 'rugby-injury-predict', 'road-network'] },
+      { name: 'mypy', usedIn: ['caisse-epargne', 'rugby-injury-predict'] },
+      { name: 'ruff', usedIn: ['caisse-epargne', 'rugby-injury-predict', 'road-network'] },
+      { name: 'Vercel', usedIn: ['claake-code', 'commis', 'trouvetaboite'] },
+      { name: 'Railway', usedIn: ['at-ifit', 'commis', 'trouvetaboite'] },
+    ],
+  },
+]

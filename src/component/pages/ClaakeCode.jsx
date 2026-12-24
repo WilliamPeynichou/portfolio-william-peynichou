@@ -1,79 +1,23 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ExternalLink, Download } from 'lucide-react'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import ClaakeCodeVideo from '../../assets/ClaakeCode.mp4'
-
-const SCRAMBLE_CHARS = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split('').map((char, index) => {
-        if (char === ' ') return ' '
-        if (index < iteration) return title[index]
-        return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
-      }).join(''))
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-4xl md:text-8xl font-bold tracking-tighter text-white text-center leading-none cursor-default px-4"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4 text-center px-4">{subtitle}</p>
-    </div>
-  )
-}
 
 function ClaakeCode() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [titleOpacity, setTitleOpacity] = useState(1)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const fr = language === 'fr'
 
   const project = projects.find(p => p.slug === 'claake-code')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!project) navigate('/')
   }, [project, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const progress = Math.min(window.scrollY / window.innerHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', handleScroll); if (rafId) cancelAnimationFrame(rafId) }
-  }, [])
 
   if (!project) return null
 
@@ -186,28 +130,16 @@ function ClaakeCode() {
       <Header />
 
       {/* Hero */}
-      <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
+      <ProjectOpener title="CLAAKE CODE" subtitle={fr ? 'Le harness de code IA que tu façonnes' : 'The AI coding harness you shape'}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(74,122,84,0.35),_transparent_70%)]" />
-        <TitleOpener
-          title="CLAAKE CODE"
-          titleOpacity={titleOpacity}
-          subtitle={fr ? 'Le harness de code IA que tu façonnes' : 'The AI coding harness you shape'}
-        />
-        {scrollProgress < 0.5 && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        )}
-      </div>
+      </ProjectOpener>
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
 
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/#projets" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 {fr ? '← Retour' : '← Back'}
               </Link>
             </div>
@@ -222,7 +154,7 @@ function ClaakeCode() {
                 <a href={project.downloadLink} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-black hover:bg-gray-200 text-sm font-mono transition-all">
                   <Download size={16} />
-                  {fr ? `Télécharger ${project.version}` : `Download ${project.version}`}
+                  {fr ? 'Télécharger' : 'Download'}
                 </a>
                 <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-mono transition-all">
@@ -239,9 +171,9 @@ function ClaakeCode() {
 
             {/* Video */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">
                 {fr ? 'Démo produit' : 'Product demo'}
-              </h3>
+              </h2>
               <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-gray-950">
                 <video
                   src={ClaakeCodeVideo}
@@ -256,15 +188,15 @@ function ClaakeCode() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{fr ? 'Année' : 'Year'}</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{fr ? 'Année' : 'Year'}</h2>
                   <p className="text-lg">{project.year}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{fr ? 'Plateformes' : 'Platforms'}</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{fr ? 'Plateformes' : 'Platforms'}</h2>
                   <p className="text-lg">macOS · Windows · Linux</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map(tech => (
                       <span key={tech} className="px-3 py-1 bg-white/10 rounded-full text-sm">{tech}</span>
@@ -284,7 +216,7 @@ function ClaakeCode() {
               </div>
 
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">{fr ? 'À propos' : 'About'}</h3>
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">{fr ? 'À propos' : 'About'}</h2>
                 <p className="text-gray-300 leading-relaxed text-xl font-light whitespace-pre-line">
                   {project.description[language] || project.description.en}
                 </p>
@@ -293,16 +225,16 @@ function ClaakeCode() {
 
             {/* Modes */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{fr ? 'Quatre modes' : 'Four modes'}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Quatre modes' : 'Four modes'}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {modes.map(mode => (
                   <div key={mode.name} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <p className="text-xs font-mono text-gray-500 uppercase tracking-widest">{mode.name}</p>
+                    <p className="text-xs font-mono text-gray-400 uppercase tracking-widest">{mode.name}</p>
                     <p className="text-sm text-gray-300 leading-relaxed">{mode.desc}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-gray-600 font-mono text-xs mt-4">
+              <p className="text-gray-400 font-mono text-xs mt-4">
                 {fr ? 'Chaque mode peut tourner sur un modèle différent, avec son propre prompt éditable.' : 'Each mode can run on a different model, with its own editable prompt.'}
               </p>
               <p className="text-gray-400 font-mono text-sm mt-6">
@@ -314,29 +246,29 @@ function ClaakeCode() {
 
             {/* Features */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{fr ? 'Fonctionnalités clés' : 'Key features'}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Fonctionnalités clés' : 'Key features'}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {features.map((f, i) => (
                   <div key={f.title} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                     <p className="text-sm font-semibold text-white">{f.title}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{f.desc}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Dernière version */}
+            {/* Nouveautés */}
             <div className="mb-24">
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
-                    {fr ? 'Dernière version' : 'Latest version'} · {project.version}
-                  </h3>
-                  <p className="text-gray-600 font-mono text-xs">
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
+                    {fr ? 'Nouveautés depuis la v0.2' : 'What’s new since v0.2'}
+                  </h2>
+                  <p className="text-gray-400 font-mono text-xs">
                     {fr
-                      ? 'Publiée le 25 octobre 2026. La v0.2.0 reste la plus grosse mise à jour à ce jour.'
-                      : 'Released on October 25, 2026. v0.2.0 is still the biggest update so far.'}
+                      ? 'Une sélection. Une nouvelle version sort presque chaque semaine, tout est dans les notes de version.'
+                      : 'A selection. A new version ships almost every week, and everything is in the release notes.'}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -344,7 +276,7 @@ function ClaakeCode() {
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 hover:border-white hover:bg-white/5 transition-all text-sm font-mono">
                     ↗ {fr ? 'Nouveautés' : "What's new"}
                   </a>
-                  <a href={`${project.githubLink}/releases/tag/${project.version}`} target="_blank" rel="noopener noreferrer"
+                  <a href={project.downloadLink} target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 hover:border-white hover:bg-white/5 transition-all text-sm font-mono">
                     ↗ {fr ? 'Notes de version' : 'Release notes'}
                   </a>
@@ -353,9 +285,9 @@ function ClaakeCode() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {latest.map((f, i) => (
                   <div key={f.title} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                     <p className="text-sm font-semibold text-white">{f.title}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{f.desc}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </div>
@@ -363,9 +295,9 @@ function ClaakeCode() {
 
             {/* Chat RLM */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {fr ? 'Chat RLM' : 'RLM chat'} · {fr ? 'expérimental, macOS' : 'experimental, macOS'}
-              </h3>
+              </h2>
               <p className="text-gray-300 text-lg font-light leading-relaxed max-w-3xl mb-10">
                 {fr
                   ? "Un second chat qui garde son état : le moteur open source Prime Agent, avec un noyau Python persistant, qui travaille dans son propre git worktree."
@@ -374,21 +306,21 @@ function ClaakeCode() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
                 {rlmSteps.map((f, i) => (
                   <div key={f.title} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                     <p className="text-sm font-semibold text-white">{f.title}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{f.desc}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-                <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mb-6">
+                <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-6">
                   {fr ? 'Limites à connaître' : 'Limits to know'}
                 </p>
                 <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
                   {rlmLimits.map(item => (
                     <div key={item.k}>
                       <dt className="text-sm font-semibold text-white mb-1">{item.k}</dt>
-                      <dd className="text-xs text-gray-500 font-mono leading-relaxed">{item.v}</dd>
+                      <dd className="text-xs text-gray-400 font-mono leading-relaxed">{item.v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -398,7 +330,7 @@ function ClaakeCode() {
             {/* ClaakeCodeWeb */}
             <div className="mb-24 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
               <div>
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">ClaakeCodeWeb</h3>
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">ClaakeCodeWeb</h2>
                 <p className="text-gray-300 text-lg font-light leading-relaxed mb-6">
                   {fr
                     ? "Le site vitrine du produit, en HTML/CSS statique déployé sur Vercel, mis à jour à chaque release."
@@ -407,7 +339,7 @@ function ClaakeCode() {
                 <ul className="space-y-3">
                   {webItems.map(item => (
                     <li key={item} className="flex gap-3 text-sm text-gray-400 font-mono leading-relaxed">
-                      <span className="text-gray-600">—</span>{item}
+                      <span className="text-gray-400">—</span>{item}
                     </li>
                   ))}
                 </ul>
@@ -422,7 +354,7 @@ function ClaakeCode() {
 
             {/* Release pipeline */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{fr ? 'Distribution' : 'Distribution'}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Distribution' : 'Distribution'}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {(fr
                   ? [
@@ -439,9 +371,9 @@ function ClaakeCode() {
                     ]
                 ).map((s, i) => (
                   <div key={s.label} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                     <p className="text-sm font-semibold text-white">{s.label}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{s.sub}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{s.sub}</p>
                   </div>
                 ))}
               </div>

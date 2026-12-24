@@ -11,7 +11,7 @@ export default function ImageModal({ isOpen, onClose, imageSrc, altText }) {
       window.addEventListener('keydown', handleEsc)
     }
     return () => {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = ''
       window.removeEventListener('keydown', handleEsc)
     }
   }, [isOpen, onClose])
@@ -19,11 +19,15 @@ export default function ImageModal({ isOpen, onClose, imageSrc, altText }) {
   if (!isOpen) return null
 
   return (
-    <div 
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={altText}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 md:p-12 transition-all duration-300"
       onClick={onClose}
     >
       <button 
+        aria-label="Fermer"
         className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors z-[110]"
         onClick={onClose}
       >

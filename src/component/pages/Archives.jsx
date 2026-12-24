@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { archivedProjects } from '@/data/projects'
@@ -7,10 +6,6 @@ import Footer from '../layout/footer'
 
 function Archives() {
   const { language } = useLanguage()
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   const archive = [...archivedProjects].sort((a, b) => Number.parseInt(b.year) - Number.parseInt(a.year))
 
@@ -27,7 +22,7 @@ function Archives() {
           </p>
         </div>
         <div className="w-full border-t border-white/20">
-          <div className="grid grid-cols-12 py-4 border-b border-white/20 text-sm font-mono text-gray-500 uppercase tracking-widest">
+          <div className="grid grid-cols-12 py-4 border-b border-white/20 text-sm font-mono text-gray-400 uppercase tracking-widest">
             <div className="col-span-2">{language === 'fr' ? 'Année' : 'Year'}</div>
             <div className="col-span-7 md:col-span-3">{language === 'fr' ? 'Projet' : 'Project'}</div>
             <div className="col-span-3 hidden md:block">Type</div>
@@ -39,7 +34,7 @@ function Archives() {
               <div className="col-span-2 font-mono text-gray-400">{project.year}</div>
               <div className="col-span-7 md:col-span-3 font-medium text-xl group-hover:text-[#910aff] transition-colors">{project.title}</div>
               <div className="col-span-3 hidden md:block text-gray-400">{project.type}</div>
-              <div className="col-span-3 hidden md:block text-sm font-mono text-gray-500">
+              <div className="col-span-3 hidden md:block text-sm font-mono text-gray-400">
                 <span className="bg-white/10 px-2 py-1 rounded-full">{project.technologies.slice(0, 3).join(', ')}</span>
               </div>
               <div className="col-span-3 md:col-span-1 text-right">

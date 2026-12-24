@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
+import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { workflows } from '@/data/workflows'
 
@@ -23,8 +24,7 @@ function setMeta(selector, attributes, content) {
   element.setAttribute('content', content)
 }
 
-// Metadata for client-side navigation. For crawler previews on deep links,
-// prerendering or server-side metadata is still required.
+// Titre et balises lors de la navigation. Au premier chargement, ils viennent du pré-rendu.
 export default function PageMetadata() {
   const { pathname } = useLocation()
   const { language } = useLanguage()
@@ -33,16 +33,15 @@ export default function PageMetadata() {
     const project = projects.find(item => pathname === `/project/${item.slug}`)
     const workflow = workflows.find(item => pathname === `/workflow/${item.slug}`)
     const section = sectionPages[pathname]
-    const title = project?.title || workflow?.title || section?.[language]?.[0] || 'Portfolio'
+    const title = project?.title || workflow?.title || section?.[language]?.[0]
+      || (language === 'fr' ? 'Page introuvable' : 'Page not found')
     const description = project?.description?.[language]?.split('\n')[0]
       || section?.[language]?.[1]
-      || (workflow ? `${workflow.title} — ${workflow.type}.` : language === 'fr'
-        ? 'William Peynichou, Data Scientist / AI Engineer (Harness et Inference Learning) passionné de développement et d’IA. At Ifit : data science appliquée au sport.'
-        : 'William Peynichou, a Data Scientist / AI Engineer (Harness & Inference Learning) passionate about development and AI. At Ifit: sports data science.')
+      || (workflow ? `${workflow.title} — ${workflow.type}.` : profile[language].metaDescription)
     const url = `${ORIGIN}${pathname === '/' ? '/' : pathname}`
     const fullTitle = pathname === '/'
-      ? (language === 'fr' ? 'William Peynichou — Data Scientist / AI Engineer (Harness et Inference Learning) | Portfolio' : 'William Peynichou — Data Scientist / AI Engineer (Harness & Inference Learning) | Portfolio')
-      : `${title} — William Peynichou`
+      ? `${profile.name} — ${profile[language].title} | Portfolio`
+      : `${title} — ${profile.name}`
 
     document.title = fullTitle
     document.documentElement.lang = language

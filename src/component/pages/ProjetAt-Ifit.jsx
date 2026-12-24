@@ -1,76 +1,12 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import AtIfitIntroVideo from '@/assets/At-iFitIntro.mp4'
-
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split('').map((char, index) => {
-        if (index < iteration) return title[index]
-        return chars[Math.floor(Math.random() * chars.length)]
-      }).join(''))
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-6xl md:text-[12rem] font-bold tracking-tighter text-white text-center leading-none cursor-default"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4">{subtitle}</p>
-    </div>
-  )
-}
-
-function VideoOpener({ scrollProgress, titleOpacity }) {
-  const { language } = useLanguage()
-  return (
-    <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-      <video
-        autoPlay loop muted playsInline
-        className="hidden md:block absolute inset-0 w-full h-full object-cover"
-        style={{ transform: `scale(${1 + scrollProgress * 0.3})`, transition: 'transform 0.1s ease-out' }}
-      >
-        <source src={AtIfitIntroVideo} type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
-      <TitleOpener
-        title="At Ifit"
-        titleOpacity={titleOpacity}
-        subtitle={language === 'fr' ? 'Suivi sportif intelligent' : 'Intelligent sports tracking'}
-      />
-      {scrollProgress < 0.5 && (
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </div>
-      )}
-    </div>
-  )
-}
 
 /* ── Deployment badge ── */
 function DeployBadge({ label, color, children }) {
@@ -85,33 +21,13 @@ function DeployBadge({ label, color, children }) {
 function ProjetAtIfit() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [titleOpacity, setTitleOpacity] = useState(1)
   const [iframeLoaded, setIframeLoaded] = useState(false)
 
   const project = projects.find(p => p.slug === 'at-ifit')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!project) navigate('/')
   }, [project, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        const windowHeight = window.innerHeight
-        const progress = Math.min(scrollY / windowHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', handleScroll); if (rafId) cancelAnimationFrame(rafId) }
-  }, [])
 
   if (!project) return null
 
@@ -150,15 +66,21 @@ function ProjetAtIfit() {
   return (
     <div className="relative font-sans text-white bg-black">
       <Header />
-      <VideoOpener scrollProgress={scrollProgress} titleOpacity={titleOpacity} />
+      {/* La vidéo affiche déjà le nom : le titre ne sert que sur mobile, où elle est masquée. */}
+      <ProjectOpener title="At Ifit" subtitle={language === 'fr' ? 'Suivi sportif intelligent' : 'Intelligent sports tracking'} size="text-6xl md:text-[12rem]" titleClassName="md:hidden">
+        <video autoPlay loop muted playsInline className="opener-zoom hidden md:block absolute inset-0 w-full h-full object-cover">
+          <source src={AtIfitIntroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
+      </ProjectOpener>
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
 
             {/* Back */}
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/#projets" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 ← {language === 'fr' ? 'Retour' : 'Back'}
               </Link>
             </div>
@@ -182,16 +104,16 @@ function ProjetAtIfit() {
 
             {/* ── IFRAME live preview ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">
                 {language === 'fr' ? 'Application en direct' : 'Live application'}
-              </h3>
+              </h2>
               <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-gray-950" style={{ aspectRatio: '16/9' }}>
                 {/* Browser chrome */}
                 <div className="flex items-center gap-2 px-4 py-3 bg-gray-900 border-b border-white/10">
                   <span className="w-3 h-3 rounded-full bg-red-500/70" />
                   <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
                   <span className="w-3 h-3 rounded-full bg-green-500/70" />
-                  <span className="ml-4 text-xs font-mono text-gray-500 truncate">https://atifit.up.railway.app</span>
+                  <span className="ml-4 text-xs font-mono text-gray-400 truncate">https://atifit.up.railway.app</span>
                 </div>
                 {!iframeLoaded && (
                   <div className="absolute inset-0 top-[42px] flex items-center justify-center bg-gray-950">
@@ -207,7 +129,7 @@ function ProjetAtIfit() {
                   allow="fullscreen"
                 />
               </div>
-              <p className="text-xs text-gray-600 font-mono mt-3 text-center">
+              <p className="text-xs text-gray-400 font-mono mt-3 text-center">
                 {language === 'fr'
                   ? 'Interface live — authentifiez-vous avec Strava pour explorer l\'application complète'
                   : 'Live interface — authenticate with Strava to explore the full app'}
@@ -218,13 +140,13 @@ function ProjetAtIfit() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                     {language === 'fr' ? 'Année' : 'Year'}
-                  </h3>
+                  </h2>
                   <p className="text-lg">{project.year}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies?.map((tech, i) => (
                       <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-sm">{tech}</span>
@@ -232,7 +154,7 @@ function ProjetAtIfit() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Code</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Code</h2>
                   <a
                     href={project.githubLink}
                     target="_blank"
@@ -248,9 +170,9 @@ function ProjetAtIfit() {
               </div>
 
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">
                   {language === 'fr' ? 'À propos' : 'About'}
-                </h3>
+                </h2>
                 <p className="text-gray-300 leading-relaxed text-xl font-light whitespace-pre-line">
                   {project.description?.[language] || project.description?.['en']}
                 </p>
@@ -259,15 +181,15 @@ function ProjetAtIfit() {
 
             {/* ── NOUVEAUTÉS ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">
                 {language === 'fr' ? 'Dernières évolutions' : 'Latest updates'}
-              </h3>
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {newFeatures.map((f, i) => (
                   <div key={f.title} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
                     <p className="text-sm font-semibold text-white">{f.title}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{f.desc}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{f.desc}</p>
                   </div>
                 ))}
               </div>
@@ -275,17 +197,17 @@ function ProjetAtIfit() {
 
             {/* ── DÉPLOIEMENT ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">
                 {language === 'fr' ? 'Architecture & Mise en production' : 'Architecture & Deployment'}
-              </h3>
+              </h2>
 
               {/* Pipeline visuel */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
                 {deploySteps.map((step, i) => (
                   <div key={i} className="relative flex flex-col gap-2 p-5 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/8 transition-colors">
-                    <span className="text-xs font-mono text-gray-600">{step.step}</span>
+                    <span className="text-xs font-mono text-gray-400">{step.step}</span>
                     <p className="text-sm font-semibold text-white">{step.label}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{step.sub}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{step.sub}</p>
                     {i < deploySteps.length - 1 && (
                       <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-4 h-4 text-white/30">
@@ -306,9 +228,9 @@ function ProjetAtIfit() {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-semibold text-white mb-2 text-lg">
+                    <h3 className="font-semibold text-white mb-2 text-lg">
                       {language === 'fr' ? 'Validation OAuth Strava en production' : 'Strava OAuth validation in production'}
-                    </h4>
+                    </h3>
                     <p className="text-gray-400 text-sm leading-relaxed mb-4">
                       {language === 'fr'
                         ? "L'intégration Strava nécessite une URL de callback HTTPS enregistrée dans la console développeur Strava. Le backend Railway expose une URL publique persistante, ce qui permet de valider l'application en tant qu'app officielle Strava et de passer du mode sandbox (1 utilisateur) au mode production (utilisateurs illimités). Les access_token et refresh_token sont stockés côté serveur et renouvelés automatiquement."
@@ -328,9 +250,9 @@ function ProjetAtIfit() {
 
             {/* AI coach architecture */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">
                 {language === 'fr' ? 'Architecture IA — coach agentique' : 'AI architecture — agentic coach'}
-              </h3>
+              </h2>
               <div className="max-w-4xl">
                 <p className="text-gray-300 leading-relaxed text-lg font-light mb-10">
                   {language === 'fr'
@@ -346,7 +268,7 @@ function ProjetAtIfit() {
                   <div className="mt-6 w-full md:w-2/3 mx-auto rounded-xl overflow-hidden bg-gray-900 border border-white/10 p-4">
                     <img src={project.n8nImage} alt="n8n workflow" loading="lazy" className="w-full h-auto object-contain" />
                   </div>
-                  <p className="text-sm text-gray-500 mt-4 text-center font-mono">
+                  <p className="text-sm text-gray-400 mt-4 text-center font-mono">
                     {language === 'fr'
                       ? 'La première version orchestrait le coach via un workflow n8n connecté à Gemini, avant la migration vers un agent natif.'
                       : 'The first version orchestrated the coach through an n8n workflow connected to Gemini, before moving to a native agent.'}
@@ -357,10 +279,10 @@ function ProjetAtIfit() {
 
             {/* Prototype ML */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {language === 'fr' ? 'Data science — prototype de prédiction vélo' : 'Data science — cycling prediction prototype'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'
                   ? 'Un seul athlète · très petit échantillon réel · expérimental, pas en production'
                   : 'Single athlete · very small real sample · experimental, not in production'}
@@ -382,12 +304,12 @@ function ProjetAtIfit() {
                 ).map(item => (
                   <div key={item.k} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
                     <p className="text-sm font-semibold text-white">{item.k}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{item.v}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{item.v}</p>
                   </div>
                 ))}
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-                <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mb-4">
+                <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">
                   {language === 'fr' ? 'Rigueur d’évaluation' : 'Evaluation rigor'}
                 </p>
                 <p className="text-gray-300 text-base font-light leading-relaxed">

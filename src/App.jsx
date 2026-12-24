@@ -2,9 +2,8 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Home from './component/home'
 import { LanguageProvider } from './context/LanguageContext'
-import { LoadingProvider } from './context/LoadingContext'
-import LoadingScreen from './component/LoadingScreen'
 import PageMetadata from './component/PageMetadata'
+import ScrollManager from './component/ScrollManager'
 
 // Lazy load toutes les pages secondaires (pas la homepage)
 const Contact = lazy(() => import('./component/pages/Contact'))
@@ -23,6 +22,7 @@ const MarsIA = lazy(() => import('./component/pages/MarsIA'))
 const AiCodePipeline = lazy(() => import('./component/pages/AiCodePipeline'))
 const CommisAIWorkflow = lazy(() => import('./component/pages/CommisAIWorkflow'))
 const BotVeillePyWorkflow = lazy(() => import('./component/pages/BotVeillePyWorkflow'))
+const NotFound = lazy(() => import('./component/pages/NotFound'))
 
 function PageLoader() {
   return (
@@ -34,12 +34,11 @@ function PageLoader() {
 
 function App() {
   return (
-    <LoadingProvider>
-      <LoadingScreen />
-      <LanguageProvider>
-        <PageMetadata />
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
+    <LanguageProvider>
+      <PageMetadata />
+      <Suspense fallback={<PageLoader />}>
+        <ScrollManager />
+        <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/photography" element={<Photography />} />
@@ -56,11 +55,11 @@ function App() {
           <Route path="/project/mars-ia" element={<MarsIA />} />
           <Route path="/workflow/ai-code-pipeline" element={<AiCodePipeline />} />
           <Route path="/workflow/commis-ai" element={<CommisAIWorkflow />} />
-            <Route path="/workflow/bot-veille-py" element={<BotVeillePyWorkflow />} />
-          </Routes>
-        </Suspense>
-      </LanguageProvider>
-    </LoadingProvider>
+          <Route path="/workflow/bot-veille-py" element={<BotVeillePyWorkflow />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </LanguageProvider>
   )
 }
 

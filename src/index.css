@@ -1,26 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
+/* Assez large pour poser le personnage à côté du texte */
+@custom-variant wide (@media (min-width: 48rem) and (min-aspect-ratio: 11/10));
 
 @layer base {
   :root {
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-    color-scheme: light dark;
+    color-scheme: dark;
   }
 
-  html, body {
-    @apply m-0 p-0 w-full h-full overflow-x-hidden;
-  }
-
+  /* overflow sur body seul : posé aussi sur html, il créait une seconde zone de scroll. */
   body {
-    @apply min-w-[320px] min-h-[300vh] bg-background text-foreground;
+    @apply m-0 min-w-[320px] overflow-x-hidden bg-black text-white;
   }
 
-  #root {
-    @apply relative min-h-[300vh];
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
   }
   * {
     @apply border-border outline-ring/50;
@@ -31,56 +30,177 @@
 }
 
 @layer components {
-  .bounce-animation {
-    animation: bounce 2s infinite;
+  /* Accueil : le nom est visible dès la première image, le reste suit. */
+  .rise {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
   }
 
-  /* VS Code Dark+ theme syntax highlighting */
-  .syntax-highlight {
-    color: #d4d4d4;
+  .rise-name {
+    animation: rise-name 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .syntax-highlight .keyword {
-    color: #569cd6; /* Bleu pour les mots-clés */
+  /* Visuels des projets : joués une fois, quand ils arrivent à l'écran. */
+  .visual .pop,
+  .visual .fade {
+    opacity: 0;
   }
 
-  .syntax-highlight .string {
-    color: #ce9178; /* Orange pour les chaînes */
+  .visual-on .pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0) * 1ms) both;
   }
 
-  .syntax-highlight .comment {
-    color: #6a9955; /* Vert pour les commentaires */
-    font-style: italic;
+  .visual-on .fade {
+    animation: fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0) * 1ms) both;
   }
 
-  .syntax-highlight .function {
-    color: #dcdcaa; /* Jaune pour les fonctions */
+  .visual .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
   }
 
-  .syntax-highlight .jsx-tag {
-    color: #4ec9b0; /* Cyan pour les balises JSX */
+  .visual-on .draw {
+    animation: draw calc(var(--t, 600) * 1ms) ease-in-out calc(var(--d, 0) * 1ms) forwards;
   }
 
-  .syntax-highlight .property {
-    color: #9cdcfe; /* Bleu clair pour les propriétés */
+  .visual-on .lit {
+    animation: lit 0.4s ease-out calc(var(--d, 0) * 1ms) forwards;
   }
 
-  .syntax-highlight .number {
-    color: #b5cea8; /* Vert clair pour les nombres */
+  .visual .car {
+    animation: drive 5.6s linear infinite;
   }
 
-  .syntax-highlight .type {
-    color: #4ec9b0; /* Cyan pour les types TypeScript */
+  .visual .hit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hit 0.6s ease-out both;
   }
 }
 
-@keyframes bounce {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
+/* Animations liées au défilement, sans JavaScript. Sans prise en charge, tout est affiché. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .opener-title {
+      animation: fade-out linear both;
+      animation-timeline: scroll();
+      animation-range: 0 50vh;
+    }
+
+    .opener-zoom {
+      animation: zoom linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+
+    .site-header {
+      animation: header-on linear both;
+      animation-timeline: scroll();
+      animation-range: 0 30vh;
+    }
+
+    .timeline-line {
+      transform-origin: top;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .timeline-dot {
+      animation: dot-on linear both;
+      animation-timeline: view();
+      animation-range: cover 48vh cover 50vh;
+    }
   }
-  50% {
-    transform: translateX(-50%) translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-name,
+  .visual .hit {
+    animation: none;
   }
+
+  .visual .pop,
+  .visual .fade,
+  .visual .lit,
+  [class*='fade-up-'] {
+    animation: none;
+    opacity: 1 !important;
+  }
+
+  .visual .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .visual .lit {
+    fill: var(--accent-purple);
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes rise-name {
+  from { transform: translateY(28px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes lit {
+  to { fill: var(--accent-purple); }
+}
+
+@keyframes drive {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes hit {
+  from { opacity: 1; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(3); }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes zoom {
+  to { transform: scale(1.3); }
+}
+
+@keyframes header-on {
+  from { background-color: transparent; border-color: transparent; }
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+}
+
+@keyframes dot-on {
+  from { background-color: black; }
 }
 
 @theme inline {
@@ -127,6 +247,7 @@
 }
 
 :root {
+  --accent-purple: #910aff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

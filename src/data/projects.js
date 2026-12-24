@@ -13,14 +13,14 @@ import RoadNetworkComparaison from '@/assets/RoadNetwork-comparaison.webp'
 import RugbyInjuryDashboard from '@/assets/RugbyInjury-dashboard.webp'
 import RugbyInjuryMethodologie from '@/assets/RugbyInjury-methodologie.webp'
 
-// Projets mis en avant : data science et ingénierie IA (ordre d'affichage).
+// Projets mis en avant, dans l'ordre d'affichage : ceux du CV d'abord.
 const featuredOrder = [
-  'at-ifit',
-  'rugby-injury-predict',
-  'road-network',
-  'fiscalia',
-  'commis',
   'claake-code',
+  'rugby-injury-predict',
+  'fiscalia',
+  'at-ifit',
+  'road-network',
+  'commis',
 ]
 
 // Projets full stack / front, relégués dans les archives.
@@ -36,14 +36,21 @@ export const projects = [
   {
     id: 8,
     slug: 'claake-code',
+    summary: {
+      fr: 'Un IDE de bureau open source où l’on décide de ce que l’agent IA a le droit de faire, avec 7 fournisseurs de modèles.',
+      en: 'An open-source desktop IDE where you decide what the AI agent is allowed to do, across 7 model providers.',
+    },
+    proof: {
+      fr: { value: '100+', label: 'versions publiées pour macOS, Windows et Linux' },
+      en: { value: '100+', label: 'releases for macOS, Windows and Linux' },
+    },
     title: "Claake Code",
     type: "Open-source desktop AI coding IDE",
     year: "2026",
     image: ClaakeCodePoster,
-    version: "v0.2.3",
     description: {
-      fr: "Claake Code est un IDE desktop open source (MIT) pour coder avec des agents IA — en gardant la main sur tout le harness de l'agent. Chaque outil peut être activé, désactivé ou réécrit, chaque provider est branchable, et l'agent ne voit que la surface que tu lui laisses.\n\nLe projet est parti d'un fork de Sinew, puis a été entièrement rebrandé et étendu : 4 modes (Act, Ask en lecture seule, Goal, Plan) avec un modèle et un prompt éditable par mode, sous-agents et swarms avec tableau de tâches partagé, serveurs MCP, skills en Markdown (34 embarquées, plus la gestion de dépôts Git), sources de bases de données sécurisées (lecture seule, limite de lignes, confirmation des opérations destructives), rollback par checkpoints, compaction et nettoyage de contexte, éditeur Monaco et terminal xterm.\n\nLa v0.2 ajoute Claaky, un compagnon desktop toujours au premier plan qui réagit en temps réel à l'état de l'agent, avec sa salle 3D animée dans l'IDE ; un chat RLM (moteur Prime Agent avec noyau Python persistant, expérimental sur macOS) ; un benchmark des modèles (usage mesuré, estimations de coût configurables), un panneau de quota Anthropic et de nouveaux modèles (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider sur la même boucle d'agent : Anthropic, OpenAI, Google, Kimi, Mistral, xAI et OpenRouter — par clé API ou via OAuth. Aucune télémétrie. Distribué pour macOS, Windows et Linux avec auto-updater (plus de 80 releases), et accompagné de son site vitrine, claake.com.",
-      en: "Claake Code is an open-source (MIT) desktop IDE for coding with AI agents — while keeping full control over the agent harness. Every tool can be toggled or rewritten, every provider is pluggable, and the agent only sees the surface area you keep.\n\nThe project started as a fork of Sinew and was fully rebranded and extended: 4 modes (Act, read-only Ask, Goal, Plan) each with its own model and editable prompt, sub-agents and swarms with a shared task board, MCP servers, Markdown skills (34 bundled, plus Git repository management), safeguarded database sources (read-only mode, row limits, destructive-operation confirmation), checkpoint rollback, compaction and context cleaning, a Monaco editor and an xterm terminal.\n\nv0.2 adds Claaky, an always-on-top desktop companion that reacts in real time to the agent's state, with his animated 3D room inside the IDE; an RLM chat (Prime Agent engine with a persistent Python kernel, experimental on macOS); a model benchmark (measured usage, configurable cost estimates), an Anthropic quota panel and new models (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider on the same agent loop: Anthropic, OpenAI, Google, Kimi, Mistral, xAI and OpenRouter — through API keys or OAuth. No telemetry. Shipped for macOS, Windows and Linux with an auto-updater (80+ releases), alongside its product website, claake.com."
+      fr: "Claake Code est un IDE desktop open source (MIT) pour coder avec des agents IA — en gardant la main sur tout le harness de l'agent. Chaque outil peut être activé, désactivé ou réécrit, chaque provider est branchable, et l'agent ne voit que la surface que tu lui laisses.\n\nLe projet est parti d'un fork de Sinew, puis a été entièrement rebrandé et étendu : 4 modes (Act, Ask en lecture seule, Goal, Plan) avec un modèle et un prompt éditable par mode, sous-agents et swarms avec tableau de tâches partagé, serveurs MCP, skills en Markdown (34 embarquées, plus la gestion de dépôts Git), sources de bases de données sécurisées (lecture seule, limite de lignes, confirmation des opérations destructives), rollback par checkpoints, compaction et nettoyage de contexte, éditeur Monaco et terminal xterm.\n\nLa v0.2 ajoute Claaky, un compagnon desktop toujours au premier plan qui réagit en temps réel à l'état de l'agent, avec sa salle 3D animée dans l'IDE ; un chat RLM (moteur Prime Agent avec noyau Python persistant, expérimental sur macOS) ; un benchmark des modèles (usage mesuré, estimations de coût configurables), un panneau de quota Anthropic et de nouveaux modèles (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider sur la même boucle d'agent : Anthropic, OpenAI, Google, Kimi, Mistral, xAI et OpenRouter — par clé API ou via OAuth. Aucune télémétrie. Distribué pour macOS, Windows et Linux avec auto-updater (plus de 100 versions publiées), et accompagné de son site vitrine, claake.com.",
+      en: "Claake Code is an open-source (MIT) desktop IDE for coding with AI agents — while keeping full control over the agent harness. Every tool can be toggled or rewritten, every provider is pluggable, and the agent only sees the surface area you keep.\n\nThe project started as a fork of Sinew and was fully rebranded and extended: 4 modes (Act, read-only Ask, Goal, Plan) each with its own model and editable prompt, sub-agents and swarms with a shared task board, MCP servers, Markdown skills (34 bundled, plus Git repository management), safeguarded database sources (read-only mode, row limits, destructive-operation confirmation), checkpoint rollback, compaction and context cleaning, a Monaco editor and an xterm terminal.\n\nv0.2 adds Claaky, an always-on-top desktop companion that reacts in real time to the agent's state, with his animated 3D room inside the IDE; an RLM chat (Prime Agent engine with a persistent Python kernel, experimental on macOS); a model benchmark (measured usage, configurable cost estimates), an Anthropic quota panel and new models (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider on the same agent loop: Anthropic, OpenAI, Google, Kimi, Mistral, xAI and OpenRouter — through API keys or OAuth. No telemetry. Shipped for macOS, Windows and Linux with an auto-updater (100+ releases), alongside its product website, claake.com."
     },
     technologies: ["Tauri 2", "Rust", "React", "TypeScript", "Monaco", "xterm.js", "MCP", "Python (RLM)", "GitHub Actions", "Vercel"],
     liveLink: "https://claake.com/",
@@ -54,6 +61,14 @@ export const projects = [
   {
     id: 9,
     slug: 'road-network',
+    summary: {
+      fr: 'Des véhicules apprennent seuls à éviter les collisions, avec un Q-learning écrit à la main.',
+      en: 'Vehicles learn on their own to avoid collisions, with hand-written Q-learning.',
+    },
+    proof: {
+      fr: { value: '−89 %', label: 'de collisions après apprentissage' },
+      en: { value: '−89%', label: 'collisions after learning' },
+    },
     title: "RoadNetwork",
     type: "Machine learning · Q-learning · Matplotlib",
     year: "2026",
@@ -69,6 +84,14 @@ export const projects = [
   {
     id: 10,
     slug: 'rugby-injury-predict',
+    summary: {
+      fr: 'Quel poste se blesse le plus en Top 14 ? Un pipeline complet, de la collecte à l’API, sans aucune donnée nominative.',
+      en: 'Which position gets injured most in the Top 14? A full pipeline, from collection to API, with no personal data.',
+    },
+    proof: {
+      fr: { value: '53 000', label: 'lignes joueur-match sur 3 saisons' },
+      en: { value: '53,000', label: 'player-match rows over 3 seasons' },
+    },
     title: "RugbyInjuryPredict",
     type: "Data science · Machine learning · Top 14",
     year: "2026",
@@ -100,6 +123,14 @@ export const projects = [
   {
     id: 1,
     slug: 'at-ifit',
+    summary: {
+      fr: 'Poids, nutrition et activités Strava réunis, avec un planificateur de course et un coach IA.',
+      en: 'Weight, nutrition and Strava activities in one place, with a race planner and an AI coach.',
+    },
+    proof: {
+      fr: { value: '3', label: 'sports analysés : vélo, course et natation' },
+      en: { value: '3', label: 'sports analyzed: cycling, running and swimming' },
+    },
     title: "At Ifit",
     type: "Data science appliquée au sport · Strava & nutrition",
     year: "2025 — 2026",
@@ -136,6 +167,14 @@ export const projects = [
   {
     id: 3,
     slug: 'commis',
+    summary: {
+      fr: 'Un planificateur de recettes qui retient ses réponses, pour ne pas rappeler l’IA sur une demande similaire.',
+      en: 'A recipe planner that remembers its answers, so similar requests don’t call the AI again.',
+    },
+    proof: {
+      fr: { value: '0,82', label: 'de similarité suffisent pour répondre sans appeler l’IA' },
+      en: { value: '0.82', label: 'similarity is enough to answer without calling the AI' },
+    },
     title: "Commis",
     type: "Recipe Planner with Claude AI",
     year: "2026",
@@ -152,6 +191,14 @@ export const projects = [
   {
     id: 7,
     slug: 'fiscalia',
+    summary: {
+      fr: 'Un agent qui répond aux questions de fiscalité française à partir d’une base documentaire.',
+      en: 'An agent that answers French tax questions from a document base.',
+    },
+    proof: {
+      fr: { value: '2', label: 'modes : chat web et agent autonome' },
+      en: { value: '2', label: 'modes: web chat and autonomous agent' },
+    },
     title: "Fiscalia",
     type: "French Tax AI Agent — RAG & Vector Search",
     year: "2026",

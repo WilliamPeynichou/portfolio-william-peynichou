@@ -1,49 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { workflows } from '@/data/workflows'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
-
-function TitleOpener({ title, titleOpacity }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split('').map((char, index) => {
-        if (char === ' ') return ' '
-        if (index < iteration) return title[index]
-        return chars[Math.floor(Math.random() * chars.length)]
-      }).join(''))
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-6xl md:text-[12rem] font-bold tracking-tighter text-white text-center leading-none cursor-default"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4">
-        Agentic RAG · Claude Haiku 4.5
-      </p>
-    </div>
-  )
-}
+import ProjectOpener from '@/component/ProjectOpener'
 
 function LearningDiagram({ language }) {
   const phases = language === 'fr'
@@ -64,7 +25,7 @@ function LearningDiagram({ language }) {
     <div className="space-y-4">
       {phases.map((phase, i) => (
         <div key={i} className="flex items-center gap-4">
-          <span className="text-xs font-mono text-gray-500 w-14 text-right shrink-0">{phase.label}</span>
+          <span className="text-xs font-mono text-gray-400 w-14 text-right shrink-0">{phase.label}</span>
           <div className="flex-1 h-7 rounded-lg overflow-hidden bg-white/5 border border-white/10 flex">
             <div
               className="h-full bg-violet-600/80 flex items-center justify-center text-[10px] font-mono text-white/80 transition-all duration-700"
@@ -82,11 +43,11 @@ function LearningDiagram({ language }) {
         </div>
       ))}
       <div className="flex gap-6 pt-2 pl-[4.5rem]">
-        <span className="flex items-center gap-2 text-xs font-mono text-gray-500">
+        <span className="flex items-center gap-2 text-xs font-mono text-gray-400">
           <span className="w-3 h-3 rounded-sm bg-violet-600/80" />
           {language === 'fr' ? 'Appel API Haiku' : 'Haiku API call'}
         </span>
-        <span className="flex items-center gap-2 text-xs font-mono text-gray-500">
+        <span className="flex items-center gap-2 text-xs font-mono text-gray-400">
           <span className="w-3 h-3 rounded-sm bg-indigo-500/50" />
           {language === 'fr' ? 'Résolution vectorielle' : 'Vector DB hit'}
         </span>
@@ -98,33 +59,12 @@ function LearningDiagram({ language }) {
 function CommisAIWorkflow() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [titleOpacity, setTitleOpacity] = useState(1)
 
   const workflow = workflows.find(w => w.slug === 'commis-ai')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!workflow) navigate('/')
   }, [workflow, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const progress = Math.min(window.scrollY / window.innerHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   if (!workflow) return null
 
@@ -187,23 +127,14 @@ function CommisAIWorkflow() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-        <TitleOpener title="COMMIS" titleOpacity={titleOpacity} />
-        {scrollProgress < 0.5 && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        )}
-      </div>
+      <ProjectOpener title="COMMIS" subtitle="Agentic RAG · Claude Haiku 4.5" size="text-6xl md:text-[12rem]" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
 
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 ← {t.back}
               </Link>
             </div>
@@ -230,11 +161,11 @@ function CommisAIWorkflow() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{t.year}</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{t.year}</h2>
                   <p className="text-lg">{workflow.year}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {workflow.technologies?.map((tech, i) => (
                       <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-sm">{tech}</span>
@@ -243,7 +174,7 @@ function CommisAIWorkflow() {
                 </div>
               </div>
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">{t.about}</h3>
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">{t.about}</h2>
                 <p className="text-gray-300 leading-relaxed text-xl font-light">
                   {workflow.description?.[language] || workflow.description?.['en']}
                 </p>
@@ -252,8 +183,8 @@ function CommisAIWorkflow() {
 
             {/* ── GESTION API CLAUDE ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{t.apiTitle}</h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">{t.apiSub}</p>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{t.apiTitle}</h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">{t.apiSub}</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                 <div className="space-y-4 text-gray-300 text-base font-light leading-relaxed">
@@ -262,18 +193,18 @@ function CommisAIWorkflow() {
 
                 {/* Code snippet */}
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 font-mono text-sm space-y-3 overflow-x-auto">
-                  <p className="text-xs text-gray-500 uppercase tracking-widest mb-4">claude.ts — service layer</p>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">claude.ts — service layer</p>
                   {[
                     { t: 'const client = getClient()',                         c: 'text-violet-400' },
-                    { t: '// Routing : DB first, API fallback',                c: 'text-gray-600' },
+                    { t: '// Routing : DB first, API fallback',                c: 'text-gray-400' },
                     { t: 'if (similarity >= 0.82) return dbResponse',          c: 'text-green-400' },
-                    { t: '// Below threshold → call Haiku',                    c: 'text-gray-600' },
+                    { t: '// Below threshold → call Haiku',                    c: 'text-gray-400' },
                     { t: 'const res = await client.messages.create({',         c: 'text-white/80' },
                     { t: '  model: "claude-haiku-4-5-20251001",',               c: 'text-indigo-300' },
                     { t: '  temperature: 1.0,',                                c: 'text-indigo-300' },
                     { t: '  messages: [{ role: "user", content: prompt }]',    c: 'text-indigo-300' },
                     { t: '})',                                                  c: 'text-white/80' },
-                    { t: '// Vectorize + persist for next time',               c: 'text-gray-600' },
+                    { t: '// Vectorize + persist for next time',               c: 'text-gray-400' },
                     { t: 'await storeEmbedding(query, res.content)',           c: 'text-violet-400' },
                   ].map((line, i) => (
                     <div key={i} className={`${line.c} leading-6`}>{line.t}</div>
@@ -284,8 +215,8 @@ function CommisAIWorkflow() {
 
             {/* ── RAG ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{t.ragTitle}</h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">{t.ragSub}</p>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{t.ragTitle}</h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">{t.ragSub}</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
                 <div className="space-y-4 text-gray-300 text-base font-light leading-relaxed">
@@ -294,7 +225,7 @@ function CommisAIWorkflow() {
 
                 {/* Decision flow */}
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-3 font-mono text-sm">
-                  <p className="text-xs text-gray-500 uppercase tracking-widest mb-4">{t.decisionFlow}</p>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">{t.decisionFlow}</p>
                   {[
                     { marker: '—', text: language === 'fr' ? 'Requête utilisateur' : 'User request',                          indent: 0, color: 'text-gray-300' },
                     { marker: '—', text: language === 'fr' ? 'Embedding → recherche cosinus pgvector' : 'Embedding → pgvector cosine search', indent: 1, color: 'text-gray-300' },
@@ -312,21 +243,21 @@ function CommisAIWorkflow() {
 
               {/* Learning diagram */}
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-                <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mb-6">{t.ratioTitle}</p>
+                <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-6">{t.ratioTitle}</p>
                 <LearningDiagram language={language} />
-                <p className="text-xs font-mono text-gray-600 mt-6">{t.ratioNote}</p>
+                <p className="text-xs font-mono text-gray-400 mt-6">{t.ratioNote}</p>
               </div>
             </div>
 
             {/* ── DÉPLOIEMENT ── */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{t.deploy}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{t.deploy}</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                 {deploySteps.map((step, i) => (
                   <div key={i} className="relative flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{step.step}</span>
+                    <span className="text-xs font-mono text-gray-400">{step.step}</span>
                     <p className="text-sm font-semibold text-white">{step.label}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{step.sub}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{step.sub}</p>
                     {i < deploySteps.length - 1 && (
                       <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-4 h-4 text-white/30">
@@ -339,7 +270,7 @@ function CommisAIWorkflow() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-mono text-sm">
-                <p className="text-gray-500 mb-4 text-xs uppercase tracking-widest">{t.envVars}</p>
+                <p className="text-gray-400 mb-4 text-xs uppercase tracking-widest">{t.envVars}</p>
                 <div className="space-y-2">
                   {[
                     { key: 'VITE_API_URL',               val: 'https://commis-backend.railway.app', where: 'Vercel' },
@@ -349,9 +280,9 @@ function CommisAIWorkflow() {
                   ].map(({ key, val, where }) => (
                     <div key={key} className="flex items-center gap-3 flex-wrap">
                       <span className="text-violet-400">{key}</span>
-                      <span className="text-gray-600">=</span>
+                      <span className="text-gray-400">=</span>
                       <span className="text-green-400/70">{val}</span>
-                      <span className="text-[10px] text-gray-600 ml-auto border border-white/10 px-2 py-0.5 rounded-full">{where}</span>
+                      <span className="text-[10px] text-gray-400 ml-auto border border-white/10 px-2 py-0.5 rounded-full">{where}</span>
                     </div>
                   ))}
                 </div>

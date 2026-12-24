@@ -1,61 +1,16 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import PresentationVideo from '@/assets/Presentation.mp4'
-
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(
-        title
-          .split('')
-          .map((char, index) => {
-            if (char === ' ') return ' '
-            if (index < iteration) return title[index]
-            return chars[Math.floor(Math.random() * chars.length)]
-          })
-          .join('')
-      )
-
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-5xl md:text-[10rem] font-bold tracking-tighter text-white text-center leading-none cursor-default px-4"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4 text-center px-4">{subtitle}</p>
-    </div>
-  )
-}
 
 function Fiscalia() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [titleOpacity, setTitleOpacity] = useState(1)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [isDesktop, setIsDesktop] = useState(false)
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
   const mediaSectionRef = useRef(null)
@@ -63,30 +18,8 @@ function Fiscalia() {
   const project = projects.find(p => p.slug === 'fiscalia')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!project) navigate('/')
   }, [project, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        const windowHeight = window.innerHeight
-        const progress = Math.min(scrollY / windowHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(min-width: 768px)')
@@ -235,26 +168,13 @@ function Fiscalia() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-        <TitleOpener
-          title="FISCALIA"
-          titleOpacity={titleOpacity}
-          subtitle={language === 'fr' ? 'Agent fiscal IA · RAG documentaire' : 'Tax AI Agent · Document RAG'}
-        />
-        {scrollProgress < 0.5 && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        )}
-      </div>
+      <ProjectOpener title="FISCALIA" subtitle={language === 'fr' ? 'Agent fiscal IA · RAG documentaire' : 'Tax AI Agent · Document RAG'} size="text-5xl md:text-[10rem]" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/#projets" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 {language === 'fr' ? '← Retour' : '← Back'}
               </Link>
             </div>
@@ -278,21 +198,21 @@ function Fiscalia() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                     {language === 'fr' ? 'Année' : 'Year'}
-                  </h3>
+                  </h2>
                   <p className="text-lg">{project.year}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                     {language === 'fr' ? 'Rôle' : 'Role'}
-                  </h3>
+                  </h2>
                   <p className="text-lg">
                     {language === 'fr' ? 'Solo Developer — IA, Full-Stack, Produit' : 'Solo Developer — AI, Full-Stack, Product'}
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies?.map((tech, i) => (
                       <span key={i} className="px-3 py-1 bg-white/10 rounded-full text-sm">
@@ -304,9 +224,9 @@ function Fiscalia() {
               </div>
 
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">
                   {language === 'fr' ? 'À propos' : 'About'}
-                </h3>
+                </h2>
                 <div className="space-y-6">
                   <p className="text-gray-300 leading-relaxed text-xl font-light">
                     {language === 'fr'
@@ -323,10 +243,10 @@ function Fiscalia() {
             </div>
 
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {language === 'fr' ? 'Vision produit' : 'Product vision'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'
                   ? 'Intro vulgarisée côté client, backend très orienté IA et data'
                   : 'Client-friendly entry point, deeply technical AI and data backend'}
@@ -335,7 +255,7 @@ function Fiscalia() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {previewCards.map((card) => (
                   <div key={card.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-                    <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mb-4">{card.title}</p>
+                    <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">{card.title}</p>
                     <p className="text-gray-300 text-lg font-light leading-relaxed">{card.text}</p>
                   </div>
                 ))}
@@ -343,10 +263,10 @@ function Fiscalia() {
             </div>
 
             <div ref={mediaSectionRef} className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {language === 'fr' ? 'Présentation produit' : 'Product presentation'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'
                   ? 'Démo vidéo lazy-load sur desktop · preview statique sur mobile'
                   : 'Lazy-loaded video on desktop · static preview on mobile'}
@@ -388,7 +308,7 @@ function Fiscalia() {
                   )}
                 </div>
                 <div className="mt-5">
-                  <p className="text-xs font-mono text-gray-500 uppercase tracking-widest mb-3">
+                  <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">
                     {isDesktop
                       ? (language === 'fr' ? 'Démo interface' : 'Interface demo')
                       : (language === 'fr' ? 'Preview mobile' : 'Mobile preview')}
@@ -411,10 +331,10 @@ function Fiscalia() {
             </div>
 
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {language === 'fr' ? 'Architecture IA & développement' : 'AI & engineering architecture'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'
                   ? 'Claude · Voyage AI · PostgreSQL 16 · pgvector · Drizzle · Next.js'
                   : 'Claude · Voyage AI · PostgreSQL 16 · pgvector · Drizzle · Next.js'}
@@ -423,9 +343,9 @@ function Fiscalia() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
                 {stackRows.map((step, i, arr) => (
                   <div key={step.step} className="relative flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
-                    <span className="text-xs font-mono text-gray-600">{step.step}</span>
+                    <span className="text-xs font-mono text-gray-400">{step.step}</span>
                     <p className="text-sm font-semibold text-white">{step.label}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{step.detail}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{step.detail}</p>
                     {i < arr.length - 1 && (
                       <div className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-4 h-4 text-white/30">
@@ -438,7 +358,7 @@ function Fiscalia() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-mono text-sm overflow-x-auto">
-                <p className="text-gray-500 mb-4 text-xs uppercase tracking-widest">
+                <p className="text-gray-400 mb-4 text-xs uppercase tracking-widest">
                   {language === 'fr' ? 'Structure du projet' : 'Project structure'}
                 </p>
                 <div className="space-y-1 text-gray-400 min-w-[320px]">
@@ -448,7 +368,7 @@ function Fiscalia() {
                     { indent: 1, text: 'scripts/ — migrate.ts, ingest.ts, chunk.ts', color: 'text-violet-400' },
                     { indent: 1, text: 'docs/dev.md — architecture et RAG', color: 'text-indigo-400' },
                     { indent: 1, text: 'agent.json — mode agent autonome', color: 'text-indigo-400' },
-                    { indent: 1, text: 'docker-compose.yml — PostgreSQL local', color: 'text-gray-500' },
+                    { indent: 1, text: 'docker-compose.yml — PostgreSQL local', color: 'text-gray-400' },
                   ].map((line, i) => (
                     <div key={i} className={line.color} style={{ paddingLeft: `${line.indent * 1.5}rem` }}>
                       {line.indent > 0 ? '├── ' : ''}
@@ -460,10 +380,10 @@ function Fiscalia() {
             </div>
 
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {language === 'fr' ? 'Base vectorielle & retrieval' : 'Vector database & retrieval'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'
                   ? 'Voyage AI (`voyage-3-large`) · vector(1024) · ivfflat · cosine similarity'
                   : 'Voyage AI (`voyage-3-large`) · vector(1024) · ivfflat · cosine similarity'}
@@ -489,7 +409,7 @@ function Fiscalia() {
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-3 font-mono text-sm">
-                  <p className="text-xs text-gray-500 uppercase tracking-widest mb-4">
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">
                     {language === 'fr' ? 'Flux RAG' : 'RAG flow'}
                   </p>
                   {[
@@ -520,7 +440,7 @@ function Fiscalia() {
                     },
                   ].map((item) => (
                     <div key={item.marker} className={`flex items-start gap-3 ${item.color}`}>
-                      <span className="shrink-0 text-gray-600">{item.marker}</span>
+                      <span className="shrink-0 text-gray-400">{item.marker}</span>
                       <span>{item.text}</span>
                     </div>
                   ))}
@@ -528,7 +448,7 @@ function Fiscalia() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-mono text-sm">
-                <p className="text-gray-500 mb-4 text-xs uppercase tracking-widest">
+                <p className="text-gray-400 mb-4 text-xs uppercase tracking-widest">
                   {language === 'fr' ? 'Variables clés' : 'Key variables'}
                 </p>
                 <div className="space-y-2">
@@ -541,9 +461,9 @@ function Fiscalia() {
                   ].map(({ key, val, where }) => (
                     <div key={key} className="flex items-center gap-3 flex-wrap">
                       <span className="text-violet-400">{key}</span>
-                      <span className="text-gray-600">=</span>
+                      <span className="text-gray-400">=</span>
                       <span className="text-green-400/70">{val}</span>
-                      <span className="text-[10px] text-gray-600 ml-auto border border-white/10 px-2 py-0.5 rounded-full">{where}</span>
+                      <span className="text-[10px] text-gray-400 ml-auto border border-white/10 px-2 py-0.5 rounded-full">{where}</span>
                     </div>
                   ))}
                 </div>
@@ -551,9 +471,9 @@ function Fiscalia() {
             </div>
 
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">
                 {language === 'fr' ? 'Deux modes de distribution' : 'Two distribution modes'}
-              </h3>
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {modes.map((mode) => (
                   <div key={mode.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">

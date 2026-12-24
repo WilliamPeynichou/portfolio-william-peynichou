@@ -1,130 +1,20 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import { animate, stagger } from 'animejs'
-
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split("")
-        .map((char, index) => {
-          if (index < iteration) {
-            return title[index]
-          }
-          return chars[Math.floor(Math.random() * chars.length)]
-        })
-        .join("")
-      )
-      
-      if (iteration >= title.length) {
-        clearInterval(intervalRef.current)
-      }
-      
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div 
-      className="absolute inset-0 flex flex-col items-center justify-center z-10"
-      style={{ opacity: titleOpacity }}
-    >
-      <h1 
-        className="text-6xl md:text-[12rem] font-bold tracking-tighter text-white text-center leading-none cursor-default"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4">
-        {subtitle}
-      </p>
-    </div>
-  )
-}
-
-function ImageHero({ scrollProgress, titleOpacity, title, subtitle }) {
-  const { language } = useLanguage()
-  
-  return (
-    <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-      <TitleOpener 
-        title={title} 
-        titleOpacity={titleOpacity} 
-        subtitle={subtitle} 
-        language={language}
-      />
-
-      {/* Scroll indicator */}
-      {scrollProgress < 0.5 && (
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="w-8 h-8 text-white/80" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </div>
-      )}
-    </div>
-  )
-}
 
 function MarsIA() {
   const { language } = useLanguage()
   const project = projects.find(p => p.slug === 'mars-ia')
-  
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [titleOpacity, setTitleOpacity] = useState(1)
 
   // Refs pour les éléments animés
   const headerRef = useRef(null)
   const metaRef = useRef(null)
   const contentRef = useRef(null)
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    // We don't redirect if project is missing immediately to avoid flicker, usually it should exist if linked correctly.
-  }, [])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        const windowHeight = window.innerHeight
-        const progress = Math.min(scrollY / windowHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   useEffect(() => {
     const observerOptions = { threshold: 0.1 }
@@ -176,17 +66,12 @@ function MarsIA() {
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20">
       <Header />
 
-      <ImageHero 
-        scrollProgress={scrollProgress} 
-        titleOpacity={titleOpacity} 
-        title="MARS IA"
-        subtitle={language === 'fr' ? 'Festival du Court Métrage IA' : 'AI Short Film Festival'}
-      />
+      <ProjectOpener title="MARS IA" subtitle={language === 'fr' ? 'Festival du Court Métrage IA' : 'AI Short Film Festival'} size="text-6xl md:text-[12rem]" />
 
       <main className="relative z-10 mt-[100vh] pt-48 pb-32 bg-black rounded-t-[3rem]">
         {/* Project Hero Header */}
         <section ref={headerRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-32">
-          <h2 className="fade-up-header opacity-0 text-sm font-mono text-gray-500 uppercase tracking-[0.3em] mb-8">
+          <h2 className="fade-up-header opacity-0 text-sm font-mono text-gray-400 uppercase tracking-[0.3em] mb-8">
             {language === 'fr' ? 'Présentation du Projet' : 'Project Overview'}
           </h2>
           <h1 className="fade-up-header opacity-0 text-5xl md:text-8xl font-light tracking-tighter leading-tight mb-12">
@@ -203,13 +88,13 @@ function MarsIA() {
         <section ref={metaRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-48 border-t border-white/10 pt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">
+              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Année' : 'Year'}
               </h3>
               <p className="text-lg font-light">2026</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">
+              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Rôle' : 'Role'}
               </h3>
               <p className="text-lg font-light font-bold text-white">
@@ -217,7 +102,7 @@ function MarsIA() {
               </p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">
+              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Contexte' : 'Context'}
               </h3>
               <div className="text-lg font-light space-y-1">
@@ -226,7 +111,7 @@ function MarsIA() {
               </div>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">
+              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Liens' : 'Links'}
               </h3>
               <div className="space-y-2">
@@ -247,7 +132,7 @@ function MarsIA() {
           {/* Section: Context */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             <div className="md:col-span-4">
-              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-500 uppercase tracking-[0.3em]">
+              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-400 uppercase tracking-[0.3em]">
                 {language === 'fr' ? 'Focus design' : 'Design focus'}
               </h2>
             </div>
