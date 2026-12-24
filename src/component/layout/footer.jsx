@@ -16,7 +16,7 @@ function Footer() {
   }
 
   return (
-    <footer className="py-24 px-4 md:px-12 bg-black text-white rounded-t-[2.5rem] mt-12">
+    <footer className="py-24 px-4 md:px-12 bg-black text-white rounded-t-[2.5rem]">
       <div className="max-w-7xl mx-auto flex flex-col gap-16">
         <div className="flex flex-col gap-4">
           <h2 className="text-4xl md:text-5xl font-light">{content[language].title}</h2>
