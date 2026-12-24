@@ -1,25 +1,13 @@
-import { Component, lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, Download } from 'lucide-react'
 import { useLanguage } from '@/context/useLanguage'
 import { profile } from '@/data/profile'
+import SceneBoundary from '@/component/SceneBoundary'
 import posterWide from '@/assets/hero-poster.webp'
 import posterTall from '@/assets/hero-poster-mobile.webp'
 
 const Scene = lazy(() => import('./background'))
-
-// Si la 3D échoue (WebGL absent, modèle injoignable), l'image reste à sa place.
-class SceneBoundary extends Component {
-  state = { failed: false }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children
-  }
-}
 
 function Character() {
   const [showScene, setShowScene] = useState(false)

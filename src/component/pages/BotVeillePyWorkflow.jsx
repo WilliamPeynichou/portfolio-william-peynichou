@@ -22,7 +22,7 @@ function BotVeillePyWorkflow() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <ProjectOpener title="BOTVEILLEPY" subtitle="Automation & Scraping" size="text-6xl md:text-[10rem]" />
+      <ProjectOpener item={workflow} title={'BOT\nVEILLEPY'} />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -36,7 +36,7 @@ function BotVeillePyWorkflow() {
 
             <div className="mb-16">
               <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-6">{workflow.title}</h1>
-              <p className="text-xl md:text-2xl text-gray-400 font-light max-w-2xl">{workflow.type}</p>
+              <p className="text-xl md:text-2xl text-gray-400 font-light max-w-2xl">{workflow.type[language]}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">

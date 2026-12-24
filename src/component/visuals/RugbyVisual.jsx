@@ -1,16 +1,5 @@
+import { INCIDENCE, PLAYERS } from '@/data/rugby'
 import Visual from './Visual'
-
-// Blessures pour 1 000 h par poste, saisons 2022 à 2025 (export public de RugbyInjuryPredict).
-const INCIDENCE = { prop: 17.5, hooker: 13.7, lock: 17.2, backRow: 21.2, scrumHalf: 31, flyHalf: 32.2, centre: 28.9, wing: 22.1, fullback: 24 }
-
-const PLAYERS = [
-  [1, 72, 70, 'prop'], [2, 72, 100, 'hooker'], [3, 72, 130, 'prop'],
-  [4, 98, 85, 'lock'], [5, 98, 115, 'lock'],
-  [6, 122, 60, 'backRow'], [7, 122, 140, 'backRow'], [8, 128, 100, 'backRow'],
-  [9, 156, 120, 'scrumHalf'], [10, 184, 98, 'flyHalf'],
-  [12, 210, 78, 'centre'], [13, 234, 58, 'centre'],
-  [11, 236, 164, 'wing'], [14, 262, 34, 'wing'], [15, 280, 108, 'fullback'],
-]
 
 export default function RugbyVisual({ fr }) {
   return (

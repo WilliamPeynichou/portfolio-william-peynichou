@@ -101,7 +101,7 @@ function TrouveTaBoite() {
       <Header />
 
       {/* Hero */}
-      <ProjectOpener title="TROUVETABOITE" subtitle={language === 'fr' ? 'Recherche d\'entreprises — Open Data' : 'Company Finder — Open Data'} />
+      <ProjectOpener item={project} title={'TROUVE\nTABOITE'} />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -118,7 +118,7 @@ function TrouveTaBoite() {
             <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4">{project.title}</h1>
-                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type}</p>
+                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type[language]}</p>
               </div>
               <a
                 href={project.liveLink}
@@ -309,7 +309,7 @@ function TrouveTaBoite() {
                     <div key={step} className="flex items-start gap-3 flex-wrap">
                       <span className="text-gray-400 shrink-0">{step}.</span>
                       <span className="text-violet-400 shrink-0">{label}</span>
-                      <span className="text-green-400/70">{value}</span>
+                      <span className="min-w-0 break-words text-green-400/70">{value}</span>
                     </div>
                   ))}
                 </div>

@@ -6,7 +6,6 @@ import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
 import ProjectOpener from '@/component/ProjectOpener'
-import AtIfitIntroVideo from '@/assets/At-iFitIntro.mp4'
 
 /* ── Deployment badge ── */
 function DeployBadge({ label, color, children }) {
@@ -66,13 +65,7 @@ function ProjetAtIfit() {
   return (
     <div className="relative font-sans text-white bg-black">
       <Header />
-      {/* La vidéo affiche déjà le nom : le titre ne sert que sur mobile, où elle est masquée. */}
-      <ProjectOpener title="At Ifit" subtitle={language === 'fr' ? 'Suivi sportif intelligent' : 'Intelligent sports tracking'} size="text-6xl md:text-[12rem]" titleClassName="md:hidden">
-        <video autoPlay loop muted playsInline className="opener-zoom hidden md:block absolute inset-0 w-full h-full object-cover">
-          <source src={AtIfitIntroVideo} type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
-      </ProjectOpener>
+      <ProjectOpener item={project} title="AT IFIT" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -89,7 +82,7 @@ function ProjetAtIfit() {
             <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4">{project.title}</h1>
-                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type}</p>
+                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type[language]}</p>
               </div>
               <a
                 href={project.liveLink}
@@ -238,7 +231,7 @@ function ProjetAtIfit() {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {['OAuth 2.0', 'HTTPS callback', 'Token refresh', 'Railway public URL'].map(tag => (
-                        <span key={tag} className="px-3 py-1 text-xs font-mono rounded-full border border-[#FC4C02]/40 text-[#FC4C02]/80">
+                        <span key={tag} className="px-3 py-1 text-xs font-mono rounded-full border border-[#FC4C02]/40 text-[#FC4C02]">
                           {tag}
                         </span>
                       ))}

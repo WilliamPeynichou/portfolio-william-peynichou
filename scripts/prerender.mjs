@@ -141,7 +141,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
     const isApp = Boolean(p.downloadLink)
     routes.push({
       path: `/project/${p.slug}`,
-      title: `${p.title} — ${p.type} | William Peynichou`,
+      title: `${p.title} — ${p.type.fr} | William Peynichou`,
       description: firstSentence(p.description.fr),
       image: absolute(p.image),
       type: 'article',
@@ -153,7 +153,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
             '@type': isApp ? 'SoftwareApplication' : 'CreativeWork',
             '@id': `${url}#project`,
             name: p.title,
-            headline: `${p.title} — ${p.type}`,
+            headline: `${p.title} — ${p.type.fr}`,
             description: p.description.fr.split('\n')[0],
             url,
             author: personRef,
@@ -197,7 +197,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
     const url = `${ORIGIN}/workflow/${w.slug}`
     routes.push({
       path: `/workflow/${w.slug}`,
-      title: `${w.title} — ${w.type} | William Peynichou`,
+      title: `${w.title} — ${w.type.fr} | William Peynichou`,
       description: firstSentence(w.description.fr),
       type: 'article',
       priority: '0.6',
@@ -376,7 +376,7 @@ ${urls}
 }
 
 function llms({ featuredProjects, archivedProjects, workflows }) {
-  const line = (p, base = 'project') => `- [${p.title}](${ORIGIN}/${base}/${p.slug}): ${p.type}. ${firstSentence(p.description.fr, 220)}`
+  const line = (p, base = 'project') => `- [${p.title}](${ORIGIN}/${base}/${p.slug}): ${p.type.fr}. ${firstSentence(p.description.fr, 220)}`
   return `# William Peynichou
 
 > ${fr.metaDescription}
@@ -417,7 +417,7 @@ function llmsFull({ projects, workflows, veilleCategories }) {
   const block = (p, base) => `## ${p.title}
 
 - URL : ${ORIGIN}/${base}/${p.slug}
-- Type : ${p.type}
+- Type : ${p.type.fr}
 - Année : ${p.year}
 - Technologies : ${p.technologies.join(', ')}${p.liveLink ? `\n- Site : ${p.liveLink}` : ''}${(p.githubLink || p.githubUrl) ? `\n- Code : ${p.githubLink || p.githubUrl}` : ''}
 

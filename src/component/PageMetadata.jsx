@@ -37,7 +37,8 @@ export default function PageMetadata() {
       || (language === 'fr' ? 'Page introuvable' : 'Page not found')
     const description = project?.description?.[language]?.split('\n')[0]
       || section?.[language]?.[1]
-      || (workflow ? `${workflow.title} — ${workflow.type}.` : profile[language].metaDescription)
+      || workflow?.summary[language]
+      || profile[language].metaDescription
     const url = `${ORIGIN}${pathname === '/' ? '/' : pathname}`
     const fullTitle = pathname === '/'
       ? `${profile.name} — ${profile[language].title} | Portfolio`

@@ -66,7 +66,7 @@ function MarsIA() {
     <div className="min-h-screen bg-black text-white font-sans selection:bg-white/20">
       <Header />
 
-      <ProjectOpener title="MARS IA" subtitle={language === 'fr' ? 'Festival du Court Métrage IA' : 'AI Short Film Festival'} size="text-6xl md:text-[12rem]" />
+      <ProjectOpener item={project} title="MARS IA" />
 
       <main className="relative z-10 mt-[100vh] pt-48 pb-32 bg-black rounded-t-[3rem]">
         {/* Project Hero Header */}
@@ -88,32 +88,32 @@ function MarsIA() {
         <section ref={metaRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-48 border-t border-white/10 pt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Année' : 'Year'}
-              </h3>
+              </p>
               <p className="text-lg font-light">2026</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Rôle' : 'Role'}
-              </h3>
+              </p>
               <p className="text-lg font-light font-bold text-white">
                 {language === 'fr' ? 'Lead Design' : 'Lead Design'}
               </p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Contexte' : 'Context'}
-              </h3>
+              </p>
               <div className="text-lg font-light space-y-1">
                 <p>{language === 'fr' ? 'Maquette / Prototype' : 'Mockup / Prototype'}</p>
                 <p>{language === 'fr' ? 'Festival de cinéma' : 'Film Festival'}</p>
               </div>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">
                 {language === 'fr' ? 'Liens' : 'Links'}
-              </h3>
+              </p>
               <div className="space-y-2">
                 <a href="https://williampeynichou.github.io/marsIA/" target="_blank" rel="noopener noreferrer" className="block text-lg font-light hover:underline decoration-1 underline-offset-4 text-orange-500">
                   {language === 'fr' ? 'Démo live' : 'Live Demo'}

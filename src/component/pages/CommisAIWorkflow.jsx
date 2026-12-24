@@ -127,7 +127,7 @@ function CommisAIWorkflow() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <ProjectOpener title="COMMIS" subtitle="Agentic RAG · Claude Haiku 4.5" size="text-6xl md:text-[12rem]" />
+      <ProjectOpener item={workflow} title="COMMISAI" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -143,7 +143,7 @@ function CommisAIWorkflow() {
             <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4">{workflow.title}</h1>
-                <p className="text-xl md:text-2xl text-gray-400 font-light">{workflow.type}</p>
+                <p className="text-xl md:text-2xl text-gray-400 font-light">{workflow.type[language]}</p>
               </div>
               <div className="flex gap-3">
                 <a href={workflow.liveLink} target="_blank" rel="noopener noreferrer"

@@ -47,7 +47,7 @@ function RoadNetwork() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <ProjectOpener title="ROADNETWORK" subtitle={fr ? 'Machine learning · Q-learning appliqué à la circulation' : 'Machine learning · Q-learning for traffic'} />
+      <ProjectOpener item={project} title={'ROAD\nNETWORK'} />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -61,7 +61,7 @@ function RoadNetwork() {
 
             <div className="mb-16">
               <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4">{project.title}</h1>
-              <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type}</p>
+              <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type[language]}</p>
             </div>
 
             {/* Animation */}

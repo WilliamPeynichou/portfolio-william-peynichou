@@ -112,7 +112,7 @@ function Commis() {
       <Header />
 
       {/* Hero */}
-      <ProjectOpener title="COMMIS" subtitle={language === 'fr' ? 'Planificateur de recettes · Claude Haiku 4.5' : 'Recipe Planner · Claude Haiku 4.5'} size="text-6xl md:text-[12rem]" />
+      <ProjectOpener item={project} title="COMMIS" />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
@@ -129,7 +129,7 @@ function Commis() {
             <div className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
                 <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4">{project.title}</h1>
-                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type}</p>
+                <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type[language]}</p>
               </div>
               <a
                 href={project.liveLink}

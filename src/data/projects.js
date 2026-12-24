@@ -45,7 +45,7 @@ export const projects = [
       en: { value: '100+', label: 'releases for macOS, Windows and Linux' },
     },
     title: "Claake Code",
-    type: "Open-source desktop AI coding IDE",
+    type: { fr: 'Logiciel · agents IA', en: 'Software · AI agents' },
     year: "2026",
     image: ClaakeCodePoster,
     description: {
@@ -70,7 +70,7 @@ export const projects = [
       en: { value: '−89%', label: 'collisions after learning' },
     },
     title: "RoadNetwork",
-    type: "Machine learning · Q-learning · Matplotlib",
+    type: { fr: 'Machine learning', en: 'Machine learning' },
     year: "2026",
     image: RoadNetworkReseau,
     description: {
@@ -93,7 +93,7 @@ export const projects = [
       en: { value: '53,000', label: 'player-match rows over 3 seasons' },
     },
     title: "RugbyInjuryPredict",
-    type: "Data science · Machine learning · Top 14",
+    type: { fr: 'Machine learning', en: 'Machine learning' },
     year: "2026",
     image: RugbyInjuryDashboard,
     description: {
@@ -107,8 +107,12 @@ export const projects = [
   {
     id: 0,
     slug: 'trouvetaboite',
+    summary: {
+      fr: 'Un lieu, un rayon, un secteur : les entreprises à contacter s’affichent sur une carte.',
+      en: 'A place, a radius, a sector: the companies to contact show up on a map.',
+    },
     title: "TrouveTaBoite",
-    type: "Company Finder & job-search toolkit — Open Data",
+    type: { fr: 'Site web · open data', en: 'Website · open data' },
     year: "2025 — 2026",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2670&auto=format&fit=crop",
     description: {
@@ -132,7 +136,7 @@ export const projects = [
       en: { value: '3', label: 'sports analyzed: cycling, running and swimming' },
     },
     title: "At Ifit",
-    type: "Data science appliquée au sport · Strava & nutrition",
+    type: { fr: 'Site web · data science', en: 'Website · data science' },
     year: "2025 — 2026",
     image: HomeAtIfit,
     description: {
@@ -176,7 +180,7 @@ export const projects = [
       en: { value: '0.82', label: 'similarity is enough to answer without calling the AI' },
     },
     title: "Commis",
-    type: "Recipe Planner with Claude AI",
+    type: { fr: 'Site web · agent IA', en: 'Website · AI agent' },
     year: "2026",
     image: "https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=2680&auto=format&fit=crop",
     description: {
@@ -200,7 +204,7 @@ export const projects = [
       en: { value: '2', label: 'modes: web chat and autonomous agent' },
     },
     title: "Fiscalia",
-    type: "French Tax AI Agent — RAG & Vector Search",
+    type: { fr: 'Agent IA · RAG', en: 'AI agent · RAG' },
     year: "2026",
     image: FiscaliaInterface,
     description: {
@@ -223,8 +227,12 @@ export const projects = [
   {
     id: 4,
     slug: 'portfolio',
+    summary: {
+      fr: 'Ce site : conception, développement et animations.',
+      en: 'This website: design, development and animation.',
+    },
     title: "Portfolio",
-    type: "Portfolio website with React and Tailwind CSS/Animate UI",
+    type: { fr: 'Site web', en: 'Website' },
     year: "2025",
     image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=2574&auto=format&fit=crop",
     description: {
@@ -238,8 +246,12 @@ export const projects = [
   {
     id: 5,
     slug: 'mars-ia',
+    summary: {
+      fr: 'La maquette d’un festival de courts métrages réalisés par IA.',
+      en: 'The mockup of a festival for AI-made short films.',
+    },
     title: "MarsIA",
-    type: "AI Short Film Festival Mockup",
+    type: { fr: 'Maquette de site', en: 'Website mockup' },
     year: "2026",
     image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=2574&auto=format&fit=crop",
     description: {
@@ -256,3 +268,22 @@ export const projects = [
 // que les projets data science / IA, les autres vivent dans les archives.
 export const featuredProjects = projects.filter(p => featuredOrder.includes(p.slug))
 export const archivedProjects = projects.filter(p => archivedOrder.includes(p.slug))
+
+// Étude publiée : elle figure parmi les projets, mais se lit sur Zenodo.
+export const study = {
+  id: 'study',
+  slug: 'rlm-harnesses',
+  href: 'https://doi.org/10.5281/zenodo.24391172',
+  title: 'RLM Harnesses and Inference-Time Learning',
+  type: { fr: 'Recherche', en: 'Research' },
+  year: '2026',
+  summary: {
+    fr: 'Un agent travaille-t-il mieux quand son environnement Python garde tout en mémoire ? Une étude exploratoire menée dans Claake Code, à lire sur Zenodo.',
+    en: 'Does an agent work better when its Python environment keeps everything in memory? An exploratory study run in Claake Code, available on Zenodo.',
+  },
+  proof: {
+    fr: { value: '15 → 13', label: 'coups pour finir un niveau pilote d’ARC-AGI-3' },
+    en: { value: '15 → 13', label: 'moves to finish an ARC-AGI-3 pilot level' },
+  },
+  technologies: ['Claake Code', 'Prime Agent', 'Python', 'ARC-AGI-3'],
+}

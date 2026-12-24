@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { workflows } from '@/data/workflows'
+import ProjectType from './ProjectType'
 
 function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) {
   const isHovered = hoveredWorkflow === workflow.id
@@ -28,7 +29,7 @@ function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) 
           {/* Mobile Only: Preview & Type */}
           <div className="md:hidden w-full mt-4 space-y-2">
             <div className="flex justify-between items-center text-sm text-gray-400 mt-2">
-              <span className="uppercase tracking-widest">{workflow.type}</span>
+              <ProjectType item={workflow} />
               <span className="font-mono">{workflow.year}</span>
             </div>
           </div>
@@ -36,9 +37,7 @@ function WorkflowItem({ workflow, index, setHoveredWorkflow, hoveredWorkflow }) 
 
         {/* Desktop Metadata */}
         <div className="hidden md:flex items-center gap-8 md:gap-16">
-          <span className="text-sm font-medium text-gray-400 uppercase tracking-widest">
-            {workflow.type}
-          </span>
+          <ProjectType item={workflow} />
           <span className="text-sm font-mono text-gray-400">
             {workflow.year}
           </span>

@@ -32,8 +32,11 @@ function Archives() {
           {archive.map(project => (
             <div key={project.slug} className="grid grid-cols-12 py-6 border-b border-white/10 hover:bg-white/5 transition-colors items-center group">
               <div className="col-span-2 font-mono text-gray-400">{project.year}</div>
-              <div className="col-span-7 md:col-span-3 font-medium text-xl group-hover:text-[#910aff] transition-colors">{project.title}</div>
-              <div className="col-span-3 hidden md:block text-gray-400">{project.type}</div>
+              <div className="col-span-7 md:col-span-3 font-medium text-xl group-hover:text-[#910aff] transition-colors">
+                {project.title}
+                <span className="md:hidden block text-sm font-normal text-gray-400">{project.type[language]}</span>
+              </div>
+              <div className="col-span-3 hidden md:block text-gray-400">{project.type[language]}</div>
               <div className="col-span-3 hidden md:block text-sm font-mono text-gray-400">
                 <span className="bg-white/10 px-2 py-1 rounded-full">{project.technologies.slice(0, 3).join(', ')}</span>
               </div>

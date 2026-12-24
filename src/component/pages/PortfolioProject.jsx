@@ -11,6 +11,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // Composant de Carrousel pour les outils (Iframe)
 function ToolsCarousel() {
+  const { language } = useLanguage()
+  const fr = language === 'fr'
   const [currentIndex, setCurrentIndex] = useState(0)
   const tools = [
     {
@@ -61,12 +63,14 @@ function ToolsCarousel() {
       <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 z-30 flex justify-between px-4 pointer-events-none">
         <button 
           onClick={prevSlide}
+          aria-label={fr ? 'Outil précédent' : 'Previous tool'}
           className="pointer-events-auto bg-black/50 hover:bg-white text-white hover:text-black p-3 rounded-full backdrop-blur-md transition-all duration-300 border border-white/10"
         >
           <ChevronLeft size={20} />
         </button>
         <button 
           onClick={nextSlide}
+          aria-label={fr ? 'Outil suivant' : 'Next tool'}
           className="pointer-events-auto bg-black/50 hover:bg-white text-white hover:text-black p-3 rounded-full backdrop-blur-md transition-all duration-300 border border-white/10"
         >
           <ChevronRight size={20} />
@@ -79,6 +83,7 @@ function ToolsCarousel() {
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
+            aria-label={tools[index].name}
             className={`h-1 transition-all duration-500 rounded-full ${
               index === currentIndex ? 'bg-white w-12' : 'bg-white/20 w-4'
             }`}
@@ -156,7 +161,7 @@ function PortfolioProject() {
       {/* Header standard */}
       <Header />
 
-      <ProjectOpener title="PORTFOLIO" subtitle={language === 'fr' ? 'Design & Développement' : 'Design & Development'} size="text-6xl md:text-[12rem]" />
+      <ProjectOpener item={project} title="PORTFOLIO" />
 
       <main className="relative z-10 mt-[100vh] pt-48 pb-32 bg-black rounded-t-[3rem]">
         {/* Project Hero Header */}
@@ -178,15 +183,15 @@ function PortfolioProject() {
         <section ref={metaRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-48 border-t border-white/10 pt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Year</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Year</p>
               <p className="text-lg font-light">2025</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Role</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Role</p>
               <p className="text-lg font-light">Design & Development</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Technologies</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Technologies</p>
               <div className="text-lg font-light space-y-1">
                 <p>React / Vite</p>
                 <p>Tailwind CSS</p>
@@ -194,7 +199,7 @@ function PortfolioProject() {
               </div>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Links</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Links</p>
               <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="block text-lg font-light hover:underline decoration-1 underline-offset-4">
                 GitHub Repository
               </a>
@@ -266,15 +271,15 @@ function PortfolioProject() {
           {/* Credits Section */}
           <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between gap-12">
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Design & Dev</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Design & Dev</p>
               <p className="text-lg font-light">William Peynichou</p>
             </div>
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Typography</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Typography</p>
               <p className="text-lg font-light">Inter / Mono</p>
             </div>
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Inspiration</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Inspiration</p>
               <p className="text-lg font-light">Jon Howell / Minimalist Design</p>
             </div>
           </div>
