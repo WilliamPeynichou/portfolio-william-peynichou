@@ -66,7 +66,7 @@ export const profile = {
       { period: '2025', title: 'Certification Claude Architect', place: 'Anthropic' },
       { period: '2023 – 2024', title: 'Diplôme de Développeur Web', place: 'La Plateforme, Bordeaux' },
       { period: '2021 – 2022', title: 'Bachelor Marketing Commercial', place: 'ISCOD, Bordeaux' },
-      { period: '2019 – 2022', title: 'Licence de Psychologie', place: 'Université de Bordeaux' },
+      { period: '2018 – 2021', title: 'Licence de Psychologie', place: 'Université de Bordeaux' },
     ],
   },
   en: {
@@ -127,7 +127,7 @@ export const profile = {
       { period: '2025', title: 'Claude Architect certification', place: 'Anthropic' },
       { period: '2023 – 2024', title: 'Web Developer Diploma', place: 'La Plateforme, Bordeaux' },
       { period: '2021 – 2022', title: 'Bachelor’s in Commercial Marketing', place: 'ISCOD, Bordeaux' },
-      { period: '2019 – 2022', title: 'Bachelor’s in Psychology', place: 'University of Bordeaux' },
+      { period: '2018 – 2021', title: 'Bachelor’s in Psychology', place: 'University of Bordeaux' },
     ],
   },
 }
