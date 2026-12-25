@@ -2,7 +2,8 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CanvasTexture, DoubleSide, Object3D, SRGBColorSpace, Vector3 } from 'three'
 import Stage from './Stage'
 import { useEase } from './motion'
-import { Choice, Label, Rod } from './parts'
+import Choice from '../Choice'
+import { Label, Rod } from './parts'
 import { VIOLET, WHITE } from './tools'
 
 const COUNT = 210

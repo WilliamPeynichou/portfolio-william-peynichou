@@ -9,7 +9,6 @@ import SceneBoundary from './SceneBoundary'
 const posters = import.meta.glob('@/assets/figures/*.webp', { eager: true, import: 'default' })
 
 const scenes = {
-  'claake-code': lazy(() => import('./figures/HarnessFigure')),
   'rugby-injury-predict': lazy(() => import('./figures/RugbyFigure')),
   fiscalia: lazy(() => import('./figures/RagFigure')),
   'at-ifit': lazy(() => import('./figures/RaceFigure')),
@@ -69,7 +68,8 @@ function Figure({ slug, fr }) {
 
 // Écran d'ouverture des pages projet : ce que c'est, en une phrase et une figure.
 // Le titre y est décoratif : celui de la page est dans le contenu.
-export default function ProjectOpener({ item, title }) {
+// `figure` remplace la figure 3D habituelle.
+export default function ProjectOpener({ item, title, figure }) {
   const { language } = useLanguage()
   const lines = title.split('\n')
 
@@ -86,7 +86,7 @@ export default function ProjectOpener({ item, title }) {
         </p>
         <p className="max-w-md text-base md:text-xl short:text-base font-light leading-relaxed short:leading-snug text-gray-300">{item.summary[language]}</p>
       </div>
-      <Figure slug={item.slug} fr={language === 'fr'} />
+      {figure ?? <Figure slug={item.slug} fr={language === 'fr'} />}
       <ArrowDown size={28} aria-hidden="true" className="opener-title absolute z-20 bottom-3 wide:bottom-6 left-1/2 -translate-x-1/2 text-white/60" />
     </section>
   )

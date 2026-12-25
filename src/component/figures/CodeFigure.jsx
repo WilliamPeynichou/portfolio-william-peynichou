@@ -2,7 +2,8 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Object3D } from 'three'
 import Stage from './Stage'
 import { useEase } from './motion'
-import { Choice, Surface } from './parts'
+import Choice from '../Choice'
+import { Surface } from './parts'
 import { COAL, GRAPHITE, seeded, VIOLET } from './tools'
 
 const COLUMNS = 4

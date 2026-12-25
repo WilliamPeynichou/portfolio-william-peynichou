@@ -4,7 +4,8 @@ import { BufferGeometry, CatmullRomCurve3, DoubleSide, Float32BufferAttribute, V
 import { DRIVING } from '@/data/roads'
 import Stage from './Stage'
 import { useLoop } from './motion'
-import { Choice, Surface } from './parts'
+import Choice from '../Choice'
+import { Surface } from './parts'
 import { COAL, VIOLET, WHITE } from './tools'
 
 const ROAD_WIDTH = 0.2

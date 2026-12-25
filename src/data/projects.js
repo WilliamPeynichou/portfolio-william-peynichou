@@ -5,8 +5,7 @@ import GraphiqueWeightAtIfit from '@/assets/GraphiqueWeightAt-Ifit.webp'
 import N8nAtIfit from '@/assets/8nAt-Ifit.webp'
 import FiscaliaInterface from '@/assets/Fiscalia-interface.png'
 import FiscaliaResponse from '@/assets/Fiscalia-response.png'
-import ClaakeCodePoster from '@/assets/ClaakeCodePoster.webp'
-import ClaakeCodePreview from '@/assets/ClaakeCodePreview.webp'
+import ClaakeCodeShare from '@/assets/claake/partage.jpg'
 import RoadNetworkReseau from '@/assets/RoadNetwork-reseau.webp'
 import RoadNetworkApprentissage from '@/assets/RoadNetwork-apprentissage.webp'
 import RoadNetworkComparaison from '@/assets/RoadNetwork-comparaison.webp'
@@ -37,8 +36,8 @@ export const projects = [
     id: 8,
     slug: 'claake-code',
     summary: {
-      fr: 'Un IDE de bureau open source où l’on décide de ce que l’agent IA a le droit de faire, avec 7 fournisseurs de modèles.',
-      en: 'An open-source desktop IDE where you decide what the AI agent is allowed to do, across 7 model providers.',
+      fr: 'Un IDE de bureau open source. Son agent travaille dans Python et ne montre au modèle que l’essentiel : assez économe pour garder Opus en effort Max.',
+      en: 'An open-source desktop IDE. Its agent works in Python and shows the model only what matters: lean enough to keep Opus at max effort.',
     },
     proof: {
       fr: { value: '100+', label: 'versions publiées pour macOS, Windows et Linux' },
@@ -47,16 +46,15 @@ export const projects = [
     title: "Claake Code",
     type: { fr: 'Logiciel · agents IA', en: 'Software · AI agents' },
     year: "2026",
-    image: ClaakeCodePoster,
+    image: ClaakeCodeShare,
     description: {
-      fr: "Claake Code est un IDE desktop open source (MIT) pour coder avec des agents IA — en gardant la main sur tout le harness de l'agent. Chaque outil peut être activé, désactivé ou réécrit, chaque provider est branchable, et l'agent ne voit que la surface que tu lui laisses.\n\nLe projet est parti d'un fork de Sinew, puis a été entièrement rebrandé et étendu : 4 modes (Act, Ask en lecture seule, Goal, Plan) avec un modèle et un prompt éditable par mode, sous-agents et swarms avec tableau de tâches partagé, serveurs MCP, skills en Markdown (34 embarquées, plus la gestion de dépôts Git), sources de bases de données sécurisées (lecture seule, limite de lignes, confirmation des opérations destructives), rollback par checkpoints, compaction et nettoyage de contexte, éditeur Monaco et terminal xterm.\n\nLa v0.2 ajoute Claaky, un compagnon desktop toujours au premier plan qui réagit en temps réel à l'état de l'agent, avec sa salle 3D animée dans l'IDE ; un chat RLM (moteur Prime Agent avec noyau Python persistant, expérimental sur macOS) ; un benchmark des modèles (usage mesuré, estimations de coût configurables), un panneau de quota Anthropic et de nouveaux modèles (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider sur la même boucle d'agent : Anthropic, OpenAI, Google, Kimi, Mistral, xAI et OpenRouter — par clé API ou via OAuth. Aucune télémétrie. Distribué pour macOS, Windows et Linux avec auto-updater (plus de 100 versions publiées), et accompagné de son site vitrine, claake.com.",
-      en: "Claake Code is an open-source (MIT) desktop IDE for coding with AI agents — while keeping full control over the agent harness. Every tool can be toggled or rewritten, every provider is pluggable, and the agent only sees the surface area you keep.\n\nThe project started as a fork of Sinew and was fully rebranded and extended: 4 modes (Act, read-only Ask, Goal, Plan) each with its own model and editable prompt, sub-agents and swarms with a shared task board, MCP servers, Markdown skills (34 bundled, plus Git repository management), safeguarded database sources (read-only mode, row limits, destructive-operation confirmation), checkpoint rollback, compaction and context cleaning, a Monaco editor and an xterm terminal.\n\nv0.2 adds Claaky, an always-on-top desktop companion that reacts in real time to the agent's state, with his animated 3D room inside the IDE; an RLM chat (Prime Agent engine with a persistent Python kernel, experimental on macOS); a model benchmark (measured usage, configurable cost estimates), an Anthropic quota panel and new models (Kimi 3.1 Pro, Mistral Large 4).\n\nMulti-provider on the same agent loop: Anthropic, OpenAI, Google, Kimi, Mistral, xAI and OpenRouter — through API keys or OAuth. No telemetry. Shipped for macOS, Windows and Linux with an auto-updater (100+ releases), alongside its product website, claake.com."
+      fr: "IDE de bureau open source : l’agent travaille dans Python, le modèle ne lit que le résultat. Assez économe pour garder Claude Opus en effort Max.\n\nEn mode RLM (expérimental), les données restent dans une session Python toujours ouverte. Mesuré sur un mois de sessions réelles : 3 040 étapes d’Opus en effort Max, 677,5 millions de tokens lus, dont 96,9 % depuis le cache. Au prix public de l’API, c’est 7 fois moins cher que sans cache.\n\nTaff ouvre le même moteur à ceux qui ne codent pas : Word, Excel, PowerPoint, PDF, recherche d’articles scientifiques et 43 services connectés. Party réunit jusqu’à six personnes dans un chat chiffré de bout en bout.\n\nConstruit avec Tauri 2, Rust, React et TypeScript. Sept fournisseurs de modèles, plus de 1 000 tests automatiques, 101 versions publiées pour macOS, Windows et Linux. Licence MIT, aucune télémétrie. Parti d’un fork de Sinew ; le moteur RLM s’appuie sur Prime Agent, de Prime Intellect.",
+      en: "Open-source desktop IDE: the agent works in Python, and the model only reads the result. Lean enough to keep Claude Opus at max effort.\n\nIn RLM mode (experimental), the data stays in a Python session that remains open. Measured over a month of real sessions: 3,040 Opus steps at max effort, 677.5 million tokens read, 96.9% of them from the cache. At public API prices, that is 7 times cheaper than without a cache.\n\nTaff opens the same engine to people who do not code: Word, Excel, PowerPoint, PDF, scientific paper search and 43 connected services. Party brings up to six people together in an end-to-end encrypted chat.\n\nBuilt with Tauri 2, Rust, React and TypeScript. Seven model providers, more than 1,000 automated tests, 101 releases for macOS, Windows and Linux. MIT license, no telemetry. Started as a fork of Sinew; the RLM engine builds on Prime Agent, by Prime Intellect."
     },
     technologies: ["Tauri 2", "Rust", "React", "TypeScript", "Monaco", "xterm.js", "MCP", "Python (RLM)", "GitHub Actions", "Vercel"],
     liveLink: "https://claake.com/",
     githubLink: "https://github.com/WilliamPeynichou/ClaakeCode",
-    downloadLink: "https://github.com/WilliamPeynichou/ClaakeCode/releases/latest",
-    gallery: [ClaakeCodePreview]
+    downloadLink: "https://github.com/WilliamPeynichou/ClaakeCode/releases/latest"
   },
   {
     id: 9,

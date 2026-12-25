@@ -1,9 +1,5 @@
 // Ce que montre la figure 3D de chaque page projet. `controls` : elle a des boutons ou un curseur.
 export const figures = {
-  'claake-code': {
-    fr: 'L’agent au centre, ses outils autour. Cliquez sur un outil : il se débranche, et l’agent ne le voit plus.',
-    en: 'The agent in the middle, its tools around it. Click a tool: it unplugs, and the agent no longer sees it.',
-  },
   'rugby-injury-predict': {
     fr: 'Une colonne par joueur : plus elle est haute, plus le poste se blesse. L’échelle va de 14 à 32 blessures pour 1 000 heures de jeu.',
     en: 'One column per player: the taller it is, the more injuries at that position. The scale goes from 14 to 32 injuries per 1,000 hours played.',

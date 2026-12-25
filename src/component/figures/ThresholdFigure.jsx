@@ -2,7 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import { Color, Vector3 } from 'three'
 import Stage from './Stage'
 import { useEase } from './motion'
-import { Choice, Label, Rod, Surface } from './parts'
+import Choice from '../Choice'
+import { Label, Rod, Surface } from './parts'
 import { VIOLET, WHITE } from './tools'
 
 const THRESHOLD = 0.82
