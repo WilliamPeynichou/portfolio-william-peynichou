@@ -31,14 +31,14 @@ function RoadNetwork() {
 
   const learning = fr
     ? [
-        { k: 'État', v: "Pour chaque sortie : absente, libre, occupée plus loin ou dangereuse ; vitesse relative ; véhicule qui suit de près — 256 états." },
-        { k: 'Action', v: 'Une direction × une allure (lente, normale, rapide) — 9 actions au plus.' },
+        { k: 'État', v: "Pour chaque sortie : absente, libre, occupée plus loin ou dangereuse ; vitesse relative ; véhicule qui suit de près. Soit 256 états." },
+        { k: 'Action', v: 'Une direction × une allure (lente, normale, rapide), soit 9 actions au plus.' },
         { k: 'Récompense', v: '−10 par collision, +1 à l’arrivée, −0,1 par seconde de route.' },
         { k: 'Table Q', v: 'q ← q + 0,1 × (r + 0,9 × max q′ − q), partagée par tous les véhicules et sauvegardée en JSON.' },
       ]
     : [
-        { k: 'State', v: 'For each exit: missing, free, busy further, or dangerous; relative speed; tailgating vehicle — 256 states.' },
-        { k: 'Action', v: 'One direction × one pace (slow, normal, fast) — at most 9 actions.' },
+        { k: 'State', v: 'For each exit: missing, free, busy further, or dangerous; relative speed; tailgating vehicle. That makes 256 states.' },
+        { k: 'Action', v: 'One direction × one pace (slow, normal, fast), so at most 9 actions.' },
         { k: 'Reward', v: '−10 per collision, +1 on arrival, −0.1 per second on the road.' },
         { k: 'Q-table', v: 'q ← q + 0.1 × (r + 0.9 × max q′ − q), shared by every vehicle and saved as JSON.' },
       ]
@@ -83,7 +83,7 @@ function RoadNetwork() {
                 </div>
                 <div>
                   <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{fr ? 'Contexte' : 'Context'}</h2>
-                  <p className="text-lg">{fr ? "Bootcamp Python B3 — Sup de Vinci, projet d'équipe" : 'Python B3 Bootcamp — Sup de Vinci, team project'}</p>
+                  <p className="text-lg">{fr ? "Bootcamp Python B3 à Sup de Vinci, projet d'équipe" : 'Python B3 Bootcamp at Sup de Vinci, team project'}</p>
                 </div>
                 <div>
                   <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
@@ -126,7 +126,7 @@ function RoadNetwork() {
 
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 overflow-x-auto">
                 <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-6">
-                  {fr ? 'Résultats — 20 réseaux jamais vus, 10 véhicules, 60 s' : 'Results — 20 unseen networks, 10 vehicles, 60 s'}
+                  {fr ? 'Résultats : 20 réseaux jamais vus, 10 véhicules, 60 s' : 'Results: 20 unseen networks, 10 vehicles, 60 s'}
                 </p>
                 <table className="w-full text-sm font-mono">
                   <thead>
@@ -169,7 +169,7 @@ function RoadNetwork() {
               <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Qualité' : 'Quality'}</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[
-                  { label: 'pytest — 137 tests', sub: fr ? 'Une règle du projet = un test : routes, collisions, conduites, Q-learning, reproductibilité.' : 'One project rule = one test: roads, collisions, driving modes, Q-learning, reproducibility.' },
+                  { label: 'pytest · 137 tests', sub: fr ? 'Une règle du projet = un test : routes, collisions, conduites, Q-learning, reproductibilité.' : 'One project rule = one test: roads, collisions, driving modes, Q-learning, reproducibility.' },
                   { label: 'ruff', sub: fr ? 'Style, imports, nommage et bugs courants.' : 'Style, imports, naming and common bugs.' },
                   { label: 'check.py', sub: fr ? 'Balayage de 120 réseaux (4 tailles × 30 seeds), les 3 conduites roulent 20 s sur chacun.' : 'Sweep over 120 networks (4 sizes × 30 seeds), the 3 driving modes run 20 s on each.' },
                 ].map(q => (

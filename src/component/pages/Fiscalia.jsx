@@ -191,7 +191,7 @@ function Fiscalia() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-mono transition-all self-start md:self-auto"
               >
                 <ExternalLink size={16} />
-                GitHub — Fiscalia
+                GitHub · Fiscalia
               </a>
             </div>
 
@@ -208,7 +208,7 @@ function Fiscalia() {
                     {language === 'fr' ? 'Rôle' : 'Role'}
                   </h2>
                   <p className="text-lg">
-                    {language === 'fr' ? 'Solo Developer — IA, Full-Stack, Produit' : 'Solo Developer — AI, Full-Stack, Product'}
+                    {language === 'fr' ? 'Solo Developer · IA, Full-Stack, Produit' : 'Solo Developer · AI, Full-Stack, Product'}
                   </p>
                 </div>
                 <div>
@@ -364,11 +364,11 @@ function Fiscalia() {
                 <div className="space-y-1 text-gray-400 min-w-[320px]">
                   {[
                     { indent: 0, text: 'fiscalia/', color: 'text-white' },
-                    { indent: 1, text: 'frontend/ — Next.js 15 + React 19', color: 'text-violet-400' },
-                    { indent: 1, text: 'scripts/ — migrate.ts, ingest.ts, chunk.ts', color: 'text-violet-400' },
-                    { indent: 1, text: 'docs/dev.md — architecture et RAG', color: 'text-indigo-400' },
-                    { indent: 1, text: 'agent.json — mode agent autonome', color: 'text-indigo-400' },
-                    { indent: 1, text: 'docker-compose.yml — PostgreSQL local', color: 'text-gray-400' },
+                    { indent: 1, text: 'frontend/ · Next.js 15 + React 19', color: 'text-violet-400' },
+                    { indent: 1, text: 'scripts/ · migrate.ts, ingest.ts, chunk.ts', color: 'text-violet-400' },
+                    { indent: 1, text: 'docs/dev.md · architecture et RAG', color: 'text-indigo-400' },
+                    { indent: 1, text: 'agent.json · mode agent autonome', color: 'text-indigo-400' },
+                    { indent: 1, text: 'docker-compose.yml · PostgreSQL local', color: 'text-gray-400' },
                   ].map((line, i) => (
                     <div key={i} className={line.color} style={{ paddingLeft: `${line.indent * 1.5}rem` }}>
                       {line.indent > 0 ? '├── ' : ''}

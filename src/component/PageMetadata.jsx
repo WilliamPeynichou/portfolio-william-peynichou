@@ -42,7 +42,7 @@ export default function PageMetadata() {
       || profile[language].metaDescription
     const url = `${ORIGIN}${pathname === '/' ? '/' : pathname}`
     const fullTitle = pathname === '/'
-      ? `${profile.name} — ${profile[language].title} | Portfolio`
+      ? `${profile.name} | ${profile[language].title} | Portfolio`
       : `${title} | ${profile.name}`
 
     document.title = fullTitle

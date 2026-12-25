@@ -89,38 +89,38 @@ function CommisAIWorkflow() {
 
   const deploySteps = language === 'fr'
     ? [
-        { step: '01', label: 'GitHub — Monorepo', sub: 'frontend/ et backend/ dans le même dépôt. TypeScript 95%. CI/CD déclenché sur push main.' },
-        { step: '02', label: 'Vercel — Frontend', sub: 'Build React/TypeScript auto-détecté. Variables VITE_API_URL injectées. CDN global, HTTPS inclus.' },
-        { step: '03', label: 'Railway — Backend', sub: 'Container Express/Node avec Prisma. PostgreSQL + pgvector persistants sur le même service.' },
+        { step: '01', label: 'GitHub · Monorepo', sub: 'frontend/ et backend/ dans le même dépôt. TypeScript 95%. CI/CD déclenché sur push main.' },
+        { step: '02', label: 'Vercel · Frontend', sub: 'Build React/TypeScript auto-détecté. Variables VITE_API_URL injectées. CDN global, HTTPS inclus.' },
+        { step: '03', label: 'Railway · Backend', sub: 'Container Express/Node avec Prisma. PostgreSQL + pgvector persistants sur le même service.' },
       ]
     : [
-        { step: '01', label: 'GitHub — Monorepo', sub: 'frontend/ and backend/ in one repo. TypeScript 95%. CI/CD triggered on main push.' },
-        { step: '02', label: 'Vercel — Frontend', sub: 'React/TypeScript build auto-detected. VITE_API_URL env vars injected. Global CDN, HTTPS included.' },
-        { step: '03', label: 'Railway — Backend', sub: 'Express/Node container with Prisma. PostgreSQL + pgvector persistent on the same service.' },
+        { step: '01', label: 'GitHub · Monorepo', sub: 'frontend/ and backend/ in one repo. TypeScript 95%. CI/CD triggered on main push.' },
+        { step: '02', label: 'Vercel · Frontend', sub: 'React/TypeScript build auto-detected. VITE_API_URL env vars injected. Global CDN, HTTPS included.' },
+        { step: '03', label: 'Railway · Backend', sub: 'Express/Node container with Prisma. PostgreSQL + pgvector persistent on the same service.' },
       ]
 
   const ragExplain = language === 'fr'
     ? [
         "À chaque requête, l'agent calcule d'abord un embedding de la question et exécute une recherche cosinus sur pgvector. Si la similarité dépasse 0.82, la réponse en cache est retournée sans aucun appel Anthropic.",
         "En dessous du seuil, l'agent appelle claude-haiku-4-5-20251001 via l'Anthropic SDK (temperature 1.0). La réponse générée est immédiatement vectorisée et persistée dans pgvector pour les prochaines requêtes similaires.",
-        "Résultat : la base s'enrichit à chaque appel API manqué. Le ratio DB/API s'inverse progressivement — l'agent converge vers un fonctionnement quasi-autonome avec un coût marginal proche de zéro.",
+        "Résultat : la base s'enrichit à chaque appel API manqué. Le ratio DB/API s'inverse progressivement : l'agent converge vers un fonctionnement quasi-autonome avec un coût marginal proche de zéro.",
       ]
     : [
         "On every request, the agent first computes an embedding of the query and runs a cosine search on pgvector. If similarity exceeds 0.82, the cached response is returned without any Anthropic call.",
         "Below the threshold, the agent calls claude-haiku-4-5-20251001 via the Anthropic SDK (temperature 1.0). The generated response is immediately vectorized and persisted in pgvector for future similar requests.",
-        "Result: the database grows richer with every API miss. The DB/API ratio progressively inverts — the agent converges toward near-autonomous operation with marginal cost close to zero.",
+        "Result: the database grows richer with every API miss. The DB/API ratio progressively inverts: the agent converges toward near-autonomous operation with marginal cost close to zero.",
       ]
 
   const apiDetail = language === 'fr'
     ? [
         "Le service claude.ts initialise le client Anthropic via getClient() et expose deux fonctions principales : generateRecipes() et regenerateRecipe(). Chaque appel construit un prompt structuré intégrant les contraintes utilisateur : régimes alimentaires, ingrédients exclus, budget (économique / gourmand / plaisir) et temps de préparation.",
         "Avant injection dans le prompt, chaque entrée utilisateur passe par sanitizeTag() et sanitizeFreeText() pour prévenir les injections de prompt. Le contexte est ainsi contrôlé et borné avant tout appel LLM.",
-        "L'appel API ne se déclenche que si le score de similarité pgvector est inférieur à 0.82 — le seuil de confiance qui détermine si la DB peut répondre seule. Ce routing est géré par la couche service avant même d'atteindre claude.ts.",
+        "L'appel API ne se déclenche que si le score de similarité pgvector est inférieur à 0.82, le seuil de confiance qui détermine si la DB peut répondre seule. Ce routing est géré par la couche service avant même d'atteindre claude.ts.",
       ]
     : [
         "The claude.ts service initializes the Anthropic client via getClient() and exposes two main functions: generateRecipes() and regenerateRecipe(). Each call builds a structured prompt embedding user constraints: dietary restrictions, excluded ingredients, budget tier (economique / gourmand / plaisir), and prep time.",
         "Before injection into the prompt, every user input passes through sanitizeTag() and sanitizeFreeText() to prevent prompt injection. Context is controlled and bounded before any LLM call.",
-        "The API call is only triggered if the pgvector similarity score falls below 0.82 — the confidence threshold that determines whether the DB can respond alone. This routing is handled by the service layer before ever reaching claude.ts.",
+        "The API call is only triggered if the pgvector similarity score falls below 0.82, the confidence threshold that determines whether the DB can respond alone. This routing is handled by the service layer before ever reaching claude.ts.",
       ]
 
   return (
@@ -193,7 +193,7 @@ function CommisAIWorkflow() {
 
                 {/* Code snippet */}
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 font-mono text-sm space-y-3 overflow-x-auto">
-                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">claude.ts — service layer</p>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">claude.ts · service layer</p>
                   {[
                     { t: 'const client = getClient()',                         c: 'text-violet-400' },
                     { t: '// Routing : DB first, API fallback',                c: 'text-gray-400' },
@@ -227,11 +227,11 @@ function CommisAIWorkflow() {
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-3 font-mono text-sm">
                   <p className="text-xs text-gray-400 uppercase tracking-widest mb-4">{t.decisionFlow}</p>
                   {[
-                    { marker: '—', text: language === 'fr' ? 'Requête utilisateur' : 'User request',                          indent: 0, color: 'text-gray-300' },
-                    { marker: '—', text: language === 'fr' ? 'Embedding → recherche cosinus pgvector' : 'Embedding → pgvector cosine search', indent: 1, color: 'text-gray-300' },
+                    { marker: '•', text: language === 'fr' ? 'Requête utilisateur' : 'User request',                          indent: 0, color: 'text-gray-300' },
+                    { marker: '•', text: language === 'fr' ? 'Embedding → recherche cosinus pgvector' : 'Embedding → pgvector cosine search', indent: 1, color: 'text-gray-300' },
                     { marker: '›', text: language === 'fr' ? 'Similarité ≥ 0.82 → réponse DB (gratuit)' : 'Similarity ≥ 0.82 → DB response (free)', indent: 2, color: 'text-green-400' },
                     { marker: '›', text: language === 'fr' ? 'Similarité < 0.82 → appel Haiku 4.5' : 'Similarity < 0.82 → Haiku 4.5 call', indent: 2, color: 'text-violet-400' },
-                    { marker: '—', text: language === 'fr' ? 'Vectorisation + stockage pgvector' : 'Vectorize + store in pgvector', indent: 3, color: 'text-indigo-400' },
+                    { marker: '•', text: language === 'fr' ? 'Vectorisation + stockage pgvector' : 'Vectorize + store in pgvector', indent: 3, color: 'text-indigo-400' },
                   ].map((item, i) => (
                     <div key={i} className={`flex items-start gap-2 ${item.color}`} style={{ paddingLeft: `${item.indent * 1.2}rem` }}>
                       <span className="shrink-0">{item.marker}</span>

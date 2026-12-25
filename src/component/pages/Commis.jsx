@@ -75,34 +75,34 @@ function Commis() {
     ? [
         {
           step: '01',
-          label: 'GitHub — Monorepo',
+          label: 'GitHub · Monorepo',
           sub: 'frontend/ et backend/ dans le même dépôt. CI/CD déclenché sur push main.',
         },
         {
           step: '02',
-          label: 'Vercel — Frontend',
+          label: 'Vercel · Frontend',
           sub: 'Build React/TypeScript auto-détecté. Variables VITE_API_URL injectées. CDN global, HTTPS inclus.',
         },
         {
           step: '03',
-          label: 'Railway — Backend',
+          label: 'Railway · Backend',
           sub: 'Container Express/Node avec Prisma. PostgreSQL + pgvector persistants sur le même service.',
         },
       ]
     : [
         {
           step: '01',
-          label: 'GitHub — Monorepo',
+          label: 'GitHub · Monorepo',
           sub: 'frontend/ and backend/ in one repo. CI/CD triggered on main push.',
         },
         {
           step: '02',
-          label: 'Vercel — Frontend',
+          label: 'Vercel · Frontend',
           sub: 'React/TypeScript build auto-detected. VITE_API_URL env vars injected. Global CDN, HTTPS included.',
         },
         {
           step: '03',
-          label: 'Railway — Backend',
+          label: 'Railway · Backend',
           sub: 'Express/Node container with Prisma. PostgreSQL + pgvector persistent on the same service.',
         },
       ]
@@ -161,7 +161,7 @@ function Commis() {
                 )}
                 <iframe
                   src="https://commis-frontend.vercel.app/"
-                  title="Commis — Live Preview"
+                  title="Commis, live preview"
                   className="w-full border-0"
                   style={{ height: 'calc(100% - 42px)' }}
                   onLoad={() => setIframeLoaded(true)}
@@ -279,8 +279,8 @@ function Commis() {
                   </p>
                   <p>
                     {language === 'fr'
-                      ? "Pour chaque nouvelle requête, une recherche de similarité cosinus est d'abord exécutée en base. Si un résultat dépasse le seuil de confiance (0.82), la réponse est retournée directement — sans aucun appel API Anthropic."
-                      : "For every new request, a cosine similarity search is first run on the database. If a result exceeds the confidence threshold (0.82), the response is returned directly — no Anthropic API call needed."}
+                      ? "Pour chaque nouvelle requête, une recherche de similarité cosinus est d'abord exécutée en base. Si un résultat dépasse le seuil de confiance (0.82), la réponse est retournée directement, sans aucun appel API Anthropic."
+                      : "For every new request, a cosine similarity search is first run on the database. If a result exceeds the confidence threshold (0.82), the response is returned directly, with no Anthropic API call needed."}
                   </p>
                   <p>
                     {language === 'fr'
@@ -295,11 +295,11 @@ function Commis() {
                     {language === 'fr' ? 'Flux de décision' : 'Decision flow'}
                   </p>
                   {[
-                    { marker: '—', text: language === 'fr' ? 'Requête utilisateur' : 'User request', indent: 0 },
-                    { marker: '—', text: language === 'fr' ? 'Recherche vectorielle pgvector' : 'pgvector similarity search', indent: 1 },
+                    { marker: '•', text: language === 'fr' ? 'Requête utilisateur' : 'User request', indent: 0 },
+                    { marker: '•', text: language === 'fr' ? 'Recherche vectorielle pgvector' : 'pgvector similarity search', indent: 1 },
                     { marker: '>', text: language === 'fr' ? 'Similarité > 0.82 → réponse DB (gratuit)' : 'Similarity > 0.82 → DB response (free)', indent: 2, color: 'text-green-400' },
                     { marker: '>', text: language === 'fr' ? 'Similarité < 0.82 → appel Haiku 4.5' : 'Similarity < 0.82 → Haiku 4.5 call', indent: 2, color: 'text-violet-400' },
-                    { marker: '—', text: language === 'fr' ? 'Vectorisation + stockage pgvector' : 'Vectorize + store in pgvector', indent: 3, color: 'text-indigo-400' },
+                    { marker: '•', text: language === 'fr' ? 'Vectorisation + stockage pgvector' : 'Vectorize + store in pgvector', indent: 3, color: 'text-indigo-400' },
                   ].map((item, i) => (
                     <div key={i} className={`flex items-start gap-2 ${item.color || 'text-gray-300'}`} style={{ paddingLeft: `${item.indent * 1.2}rem` }}>
                       <span className="shrink-0">{item.marker}</span>

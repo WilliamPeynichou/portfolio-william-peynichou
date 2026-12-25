@@ -157,7 +157,7 @@ export const veilleCategories = [
     label: { fr: 'Sites & outils', en: 'Sites & tools' },
     items: [
       {
-        name: 'Claude Code — Skills',
+        name: 'Claude Code Skills',
         handle: 'code.claude.com',
         url: 'https://code.claude.com/docs/fr/skills',
         note: {

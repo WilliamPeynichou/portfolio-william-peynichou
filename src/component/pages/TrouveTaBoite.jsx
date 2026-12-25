@@ -258,8 +258,8 @@ function TrouveTaBoite() {
                 </p>
                 <p className="text-gray-300 text-base font-light leading-relaxed">
                   {language === 'fr'
-                    ? "Avant d'écrire la moindre ligne de code, la question juridique a été posée : a-t-on le droit d'utiliser des données d'entreprises ? La réponse est dans la question — le gouvernement rend lui-même ces données publiques via des APIs officielles, gratuites et maintenues. Données légales, fiables, open data. Problème résolu."
-                    : "Before writing a single line of code, the legal question was addressed: are we allowed to use company data? The answer was in the question — the government itself makes this data public through official, free, and maintained APIs. Legal, reliable, open data. Problem solved."}
+                    ? "Avant d'écrire la moindre ligne de code, la question juridique a été posée : a-t-on le droit d'utiliser des données d'entreprises ? La réponse est dans la question : le gouvernement rend lui-même ces données publiques via des APIs officielles, gratuites et maintenues. Données légales, fiables, open data. Problème résolu."
+                    : "Before writing a single line of code, the legal question was addressed: are we allowed to use company data? The answer was in the question: the government itself makes this data public through official, free, and maintained APIs. Legal, reliable, open data. Problem solved."}
                 </p>
               </div>
             </div>
@@ -267,7 +267,7 @@ function TrouveTaBoite() {
             {/* APIs gouvernementales */}
             <div className="mb-24">
               <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
-                {language === 'fr' ? 'Architecture technique — APIs gouvernementales' : 'Technical architecture — Government APIs'}
+                {language === 'fr' ? 'Architecture technique : APIs gouvernementales' : 'Technical architecture: Government APIs'}
               </h2>
               <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr' ? '3 APIs publiques · aucune clé payante · données officielles' : '3 public APIs · no paid keys · official data'}
@@ -297,14 +297,14 @@ function TrouveTaBoite() {
               {/* Exemple de requete */}
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 font-mono text-sm">
                 <p className="text-gray-400 mb-4 text-xs uppercase tracking-widest">
-                  {language === 'fr' ? 'Flux de donnees — exemple' : 'Data flow — example'}
+                  {language === 'fr' ? 'Flux de données : exemple' : 'Data flow: example'}
                 </p>
                 <div className="space-y-3">
                   {[
                     { step: '1', label: language === 'fr' ? 'Saisie utilisateur' : 'User input', value: '"Paris 11e" · rayon 5km · secteur Informatique' },
                     { step: '2', label: 'geo.gouv.fr', value: '→ lat: 48.8603, lon: 2.3788' },
                     { step: '3', label: 'recherche-entreprises.api.gouv.fr', value: '→ ?lat=48.86&long=2.37&radius=5&activite_principale=62' },
-                    { step: '4', label: 'api.insee.fr / sirene', value: '→ /siret/12345678901234 — denomination, effectif, dirigeant' },
+                    { step: '4', label: 'api.insee.fr / sirene', value: '→ /siret/12345678901234 · denomination, effectif, dirigeant' },
                   ].map(({ step, label, value }) => (
                     <div key={step} className="flex items-start gap-3 flex-wrap">
                       <span className="text-gray-400 shrink-0">{step}.</span>
@@ -332,21 +332,21 @@ function TrouveTaBoite() {
                   },
                   {
                     step: '02',
-                    label: 'Vercel — Frontend',
+                    label: 'Vercel · Frontend',
                     sub: language === 'fr'
                       ? 'Frontend React déployé sur Vercel. Build auto-détecté. CDN global, HTTPS inclus.'
                       : 'React frontend deployed on Vercel. Auto-detected build. Global CDN, HTTPS included.',
                   },
                   {
                     step: '03',
-                    label: 'Railway — Backend',
+                    label: 'Railway · Backend',
                     sub: language === 'fr'
                       ? 'Backend Express déployé sur Railway. URL publique persistante utilisée comme variable VITE_API_URL sur Vercel.'
                       : 'Express backend deployed on Railway. Persistent public URL used as VITE_API_URL on Vercel.',
                   },
                   {
                     step: '04',
-                    label: 'O2switch — Domaine',
+                    label: 'O2switch · Domaine',
                     sub: language === 'fr'
                       ? 'Nom de domaine trouvetaboite.com acheté sur O2switch. DNS configuré pour pointer vers Vercel (enregistrement A + CNAME).'
                       : 'Domain trouvetaboite.com purchased on O2switch. DNS configured to point to Vercel (A record + CNAME).',

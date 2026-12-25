@@ -35,13 +35,13 @@ function ProjetAtIfit() {
         { step: '01', label: 'Code versionné sur GitHub', sub: 'Monorepo client / server, tests Jest (API) et Playwright (e2e)' },
         { step: '02', label: 'Frontend & backend sur Railway', sub: 'Build Vite + container Node/Express, URLs publiques HTTPS' },
         { step: '03', label: 'MySQL persistant', sub: 'Sequelize, filtres temporels SQL, synchronisation Strava complète' },
-        { step: '04', label: 'OAuth Strava en production', sub: 'Callback HTTPS Railway — tokens sécurisés' },
+        { step: '04', label: 'OAuth Strava en production', sub: 'Callback HTTPS Railway, tokens sécurisés' },
       ]
     : [
         { step: '01', label: 'Code versioned on GitHub', sub: 'Client / server monorepo, Jest (API) and Playwright (e2e) tests' },
         { step: '02', label: 'Frontend & backend on Railway', sub: 'Vite build + Node/Express container, public HTTPS URLs' },
         { step: '03', label: 'Persistent MySQL', sub: 'Sequelize, SQL time filters, full Strava sync' },
-        { step: '04', label: 'Strava OAuth in production', sub: 'HTTPS Railway callback — secured tokens' },
+        { step: '04', label: 'Strava OAuth in production', sub: 'HTTPS Railway callback, secured tokens' },
       ]
 
   const newFeatures = language === 'fr'
@@ -124,8 +124,8 @@ function ProjetAtIfit() {
               </div>
               <p className="text-xs text-gray-400 font-mono mt-3 text-center">
                 {language === 'fr'
-                  ? 'Interface live — authentifiez-vous avec Strava pour explorer l\'application complète'
-                  : 'Live interface — authenticate with Strava to explore the full app'}
+                  ? 'Interface live : authentifiez-vous avec Strava pour explorer l\'application complète'
+                  : 'Live interface: authenticate with Strava to explore the full app'}
               </p>
             </div>
 
@@ -244,7 +244,7 @@ function ProjetAtIfit() {
             {/* AI coach architecture */}
             <div className="mb-24">
               <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">
-                {language === 'fr' ? 'Architecture IA — coach agentique' : 'AI architecture — agentic coach'}
+                {language === 'fr' ? 'Architecture IA : coach agentique' : 'AI architecture: agentic coach'}
               </h2>
               <div className="max-w-4xl">
                 <p className="text-gray-300 leading-relaxed text-lg font-light mb-10">
@@ -256,7 +256,7 @@ function ProjetAtIfit() {
               {project.n8nImage && (
                 <details className="rounded-2xl border border-white/10 bg-white/5 p-6">
                   <summary className="cursor-pointer text-sm font-mono text-gray-400">
-                    {language === 'fr' ? 'V1 — agent n8n + Gemini (historique)' : 'V1 — n8n + Gemini agent (history)'}
+                    {language === 'fr' ? 'V1 : agent n8n + Gemini (historique)' : 'V1: n8n + Gemini agent (history)'}
                   </summary>
                   <div className="mt-6 w-full md:w-2/3 mx-auto rounded-xl overflow-hidden bg-gray-900 border border-white/10 p-4">
                     <img src={project.n8nImage} alt="n8n workflow" loading="lazy" className="w-full h-auto object-contain" />
@@ -273,7 +273,7 @@ function ProjetAtIfit() {
             {/* Prototype ML */}
             <div className="mb-24">
               <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
-                {language === 'fr' ? 'Data science — prototype de prédiction vélo' : 'Data science — cycling prediction prototype'}
+                {language === 'fr' ? 'Data science : prototype de prédiction vélo' : 'Data science: cycling prediction prototype'}
               </h2>
               <p className="text-gray-400 font-mono text-xs mb-10">
                 {language === 'fr'

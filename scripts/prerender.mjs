@@ -22,7 +22,7 @@ const TODAY = new Date().toISOString().slice(0, 10)
 const { profile } = site
 const fr = profile.fr
 const [job, , previousJob] = fr.experiences
-const HOME_TITLE = `${profile.name} — ${fr.title} | Portfolio`
+const HOME_TITLE = `${profile.name} | ${fr.title} | Portfolio`
 
 // ---------------------------------------------------------------------------
 // Utilitaires
@@ -79,7 +79,7 @@ const websiteNode = {
   '@type': 'WebSite',
   '@id': `${ORIGIN}/#website`,
   url: `${ORIGIN}/`,
-  name: 'William Peynichou — Portfolio',
+  name: 'Portfolio de William Peynichou',
   inLanguage: 'fr-FR',
   publisher: personRef,
 }
@@ -115,7 +115,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
           '@type': 'ProfilePage',
           '@id': `${ORIGIN}/#profile`,
           url: `${ORIGIN}/`,
-          name: 'William Peynichou — Portfolio',
+          name: 'Portfolio de William Peynichou',
           inLanguage: 'fr-FR',
           isPartOf: { '@id': `${ORIGIN}/#website` },
           mainEntity: personRef,
@@ -168,7 +168,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
     const isApp = Boolean(p.downloadLink)
     routes.push({
       path: `/project/${p.slug}`,
-      title: `${p.title} — ${p.type.fr} | William Peynichou`,
+      title: `${p.title} | ${p.type.fr} | William Peynichou`,
       description: firstSentence(p.description.fr),
       image: absolute(p.image),
       type: 'article',
@@ -180,7 +180,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
             '@type': isApp ? 'SoftwareApplication' : 'CreativeWork',
             '@id': `${url}#project`,
             name: p.title,
-            headline: `${p.title} — ${p.type.fr}`,
+            headline: `${p.title} | ${p.type.fr}`,
             description: p.description.fr.split('\n')[0],
             url,
             author: personRef,
@@ -224,7 +224,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
     const url = `${ORIGIN}/workflow/${w.slug}`
     routes.push({
       path: `/workflow/${w.slug}`,
-      title: `${w.title} — ${w.type.fr} | William Peynichou`,
+      title: `${w.title} | ${w.type.fr} | William Peynichou`,
       description: firstSentence(w.description.fr),
       type: 'article',
       priority: '0.6',
@@ -250,7 +250,7 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
 
   routes.push({
     path: '/archives',
-    title: 'Archives — projets full stack | William Peynichou',
+    title: 'Archives, projets full stack | William Peynichou',
     description: 'Projets full stack et front-end de William Peynichou : TrouveTaBoite, MarsIA, Portfolio.',
     priority: '0.5',
     schema: {
@@ -359,7 +359,7 @@ async function render(template, route) {
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
     `<meta property="og:type" content="${route.type || 'website'}" />`,
-    `<meta property="og:site_name" content="William Peynichou — Portfolio" />`,
+    `<meta property="og:site_name" content="Portfolio de William Peynichou" />`,
     `<meta property="og:locale" content="fr_FR" />`,
     `<meta property="og:locale:alternate" content="en_US" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
@@ -411,9 +411,9 @@ function llms({ featuredProjects, archivedProjects, workflows, vision }) {
 ${fr.summary.join('\n\n')}
 
 - Profil : ${fr.title}
-- Poste : ${job.role} — ${job.place} (${job.period})
-- Expérience : ${previousJob.role} — ${previousJob.place} (${previousJob.period})
-${fr.education.map(item => `- Formation : ${item.title} — ${item.place} (${item.period})`).join('\n')}
+- Poste : ${job.role}, ${job.place} (${job.period})
+- Expérience : ${previousJob.role}, ${previousJob.place} (${previousJob.period})
+${fr.education.map(item => `- Formation : ${item.title}, ${item.place} (${item.period})`).join('\n')}
 - Langues : ${fr.languages}
 - CV : ${ORIGIN}${profile.cv.fr} (français), ${ORIGIN}${profile.cv.en} (anglais)
 - Contact : ${profile.email}
@@ -453,7 +453,7 @@ ${p.description.fr}
 
 English: ${p.description.en}
 `
-  return `# William Peynichou — description complète
+  return `# William Peynichou, description complète
 
 > ${fr.metaDescription}
 
