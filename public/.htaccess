@@ -36,5 +36,7 @@ AddDefaultCharset UTF-8
   ExpiresByType text/css "access plus 1 year"
 </IfModule>
 
-# Pas de mod_deflate ici : le serveur o2switch compresse lui-même (Brotli ou gzip), et il
-# s'arrête dès qu'Apache ajoute « Vary: Accept-Encoding ». Le site partirait alors non compressé.
+# Compression : c'est le serveur frontal d'o2switch qui s'en charge (Brotli ou gzip), mais il
+# s'abstient dès qu'Apache ajoute « Vary: Accept-Encoding ». Leur configuration active mod_deflate,
+# qui l'ajoute sans pouvoir compresser : on le coupe pour laisser faire le frontal.
+SetEnv no-gzip 1
