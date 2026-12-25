@@ -30,11 +30,12 @@ export const vision = {
         { name: 'L’Event Sourcing', text: ', pour capturer l’histoire réelle des décisions métier plutôt que de se contenter d’écraser des lignes dans une base de données.' },
       ],
       key: 'Toutes ces pratiques répondent à une seule exigence : façonner le code autour du métier, et cesser de forcer les humains à tordre leurs habitudes pour s’adapter aux limites d’un outil informatique.',
+      after: 'En pratique, je choisis selon la taille du projet. Sur les gros projets, j’ai un faible pour les Vertical Slices. Sur des projets plus simples, je préfère la Clean Architecture. Et quand un simple CRUD en MVC suffit, je ne vais pas chercher plus loin.',
     },
     people: {
       title: 'Les sciences humaines comme compétence technique',
       text: [
-        'Pour bâtir ce type de systèmes, une solide culture technique ne suffit plus. Un ingénieur a aujourd’hui tout intérêt, et presque le devoir, de développer une culture métier large et de s’ouvrir sérieusement aux sciences humaines et sociales.',
+        'Pour bâtir ce type de systèmes, une solide culture technique ne suffit plus. Un ingénieur a aujourd’hui tout intérêt à développer une culture métier large et à s’ouvrir sérieusement aux sciences humaines et sociales. C’est presque un devoir.',
       ],
       items: [
         { name: 'L’art, la culture et le design', text: ' aiguisent le regard : ils apprennent à distinguer un programme simplement fonctionnel d’un produit cohérent, lisible et juste.' },
@@ -78,11 +79,12 @@ export const vision = {
         { name: 'Event Sourcing', text: ', to capture the real history of business decisions rather than simply overwrite rows in a database.' },
       ],
       key: 'All these practices answer a single requirement: shape the code around the business, and stop forcing people to bend their habits to fit the limits of a software tool.',
+      after: 'In practice, I choose according to the size of the project. On large projects, I have a soft spot for Vertical Slices. On simpler ones, I prefer Clean Architecture. And when a simple MVC CRUD is enough, I look no further.',
     },
     people: {
       title: 'The human sciences as a technical skill',
       text: [
-        'To build this kind of system, solid technical knowledge is no longer enough. Today, engineers have every reason, and almost a duty, to develop a broad understanding of the business and to open up seriously to the humanities and social sciences.',
+        'To build this kind of system, solid technical knowledge is no longer enough. Today, engineers have every reason to develop a broad understanding of the business and to open up seriously to the humanities and social sciences. It is almost a duty.',
       ],
       items: [
         { name: 'Art, culture and design', text: ' sharpen the eye: they teach us to tell a merely functional program from a product that is coherent, readable and right.' },
@@ -105,7 +107,7 @@ export function visionText({ title, intro, organic, code, people, end }) {
   return [
     `## ${title}`, intro.text, intro.key, intro.after,
     `### ${organic.title}`, ...organic.text, `${organic.key} ${organic.after}`,
-    `### ${code.title}`, ...code.text, list(code.items), code.key,
+    `### ${code.title}`, ...code.text, list(code.items), code.key, code.after,
     `### ${people.title}`, ...people.text, list(people.items), `${people.after} ${people.key}`,
     end.join(' '),
   ].join('\n\n')

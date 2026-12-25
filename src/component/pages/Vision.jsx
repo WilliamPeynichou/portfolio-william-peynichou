@@ -104,6 +104,7 @@ function Vision() {
           <Ideas items={code.items} names={drawings.code} className="sm:grid-cols-2" />
           <div className={container}>
             <Key className="pt-28 md:pt-44 text-3xl md:text-6xl leading-[1.12]">{code.key}</Key>
+            <p className={`reveal ${body} mt-12 md:mt-20 lg:ml-[50%] lg:pl-4`}>{code.after}</p>
           </div>
 
           <Chapter title={people.title}>
