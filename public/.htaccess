@@ -35,6 +35,6 @@ AddDefaultCharset UTF-8
   ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
 </IfModule>
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml application/xml
-</IfModule>
+
+# Pas de mod_deflate ici : le serveur o2switch compresse lui-même (Brotli ou gzip), et il
+# s'arrête dès qu'Apache ajoute « Vary: Accept-Encoding ». Le site partirait alors non compressé.
