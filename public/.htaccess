@@ -1,32 +1,40 @@
-# Configuration minimale pour React Router
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
-  # Pages pré-rendues pour le SEO : /veille -> /veille.html (sans slash final)
+
+  # HTTPS obligatoire (conditions données par la FAQ o2switch), sur un seul domaine
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} !on
+  RewriteRule ^(.*)$ https://williampeynichou.fr%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://williampeynichou.fr%{REQUEST_URI} [L,R=301]
+
+  # Pages pré-rendues : /veille -> /veille.html (sans slash final)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
-
-  # Ne pas réecrire les fichiers et répertoires existants
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  
-  # Rediriger tout vers index.html pour React Router
-  RewriteRule . /index.html [L]
 </IfModule>
+
+# Toutes les routes sont pré-rendues : une adresse sans fichier n'existe pas.
+ErrorDocument 404 /404.html
 
 # Types et cache
 AddType text/plain .txt
+AddType font/woff2 .woff2
+AddType model/gltf-binary .glb
 AddDefaultCharset UTF-8
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType model/gltf-binary "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
 </IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml application/xml
 </IfModule>

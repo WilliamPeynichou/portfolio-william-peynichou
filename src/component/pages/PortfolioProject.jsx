@@ -1,15 +1,18 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import ReactIcon from '@/components/icons/react-icon'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import { animate, stagger } from 'animejs'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // Composant de Carrousel pour les outils (Iframe)
 function ToolsCarousel() {
+  const { language } = useLanguage()
+  const fr = language === 'fr'
   const [currentIndex, setCurrentIndex] = useState(0)
   const tools = [
     {
@@ -60,12 +63,14 @@ function ToolsCarousel() {
       <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 z-30 flex justify-between px-4 pointer-events-none">
         <button 
           onClick={prevSlide}
+          aria-label={fr ? 'Outil précédent' : 'Previous tool'}
           className="pointer-events-auto bg-black/50 hover:bg-white text-white hover:text-black p-3 rounded-full backdrop-blur-md transition-all duration-300 border border-white/10"
         >
           <ChevronLeft size={20} />
         </button>
         <button 
           onClick={nextSlide}
+          aria-label={fr ? 'Outil suivant' : 'Next tool'}
           className="pointer-events-auto bg-black/50 hover:bg-white text-white hover:text-black p-3 rounded-full backdrop-blur-md transition-all duration-300 border border-white/10"
         >
           <ChevronRight size={20} />
@@ -78,6 +83,7 @@ function ToolsCarousel() {
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
+            aria-label={tools[index].name}
             className={`h-1 transition-all duration-500 rounded-full ${
               index === currentIndex ? 'bg-white w-12' : 'bg-white/20 w-4'
             }`}
@@ -88,95 +94,10 @@ function ToolsCarousel() {
   )
 }
 
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const chars = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split("")
-        .map((char, index) => {
-          if (index < iteration) {
-            return title[index]
-          }
-          return chars[Math.floor(Math.random() * chars.length)]
-        })
-        .join("")
-      )
-      
-      if (iteration >= title.length) {
-        clearInterval(intervalRef.current)
-      }
-      
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div 
-      className="absolute inset-0 flex flex-col items-center justify-center z-10"
-      style={{ opacity: titleOpacity }}
-    >
-      <h1 
-        className="text-6xl md:text-[12rem] font-bold tracking-tighter text-white text-center leading-none cursor-default"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4">
-        {subtitle}
-      </p>
-    </div>
-  )
-}
-
-function ImageHero({ scrollProgress, titleOpacity, title, subtitle }) {
-  const { language } = useLanguage()
-  
-  return (
-    <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-      <TitleOpener 
-        title={title} 
-        titleOpacity={titleOpacity} 
-        subtitle={subtitle} 
-        language={language}
-      />
-
-      {/* Scroll indicator */}
-      {scrollProgress < 0.5 && (
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="w-8 h-8 text-white/80" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </div>
-      )}
-    </div>
-  )
-}
-
 function PortfolioProject() {
   const { language } = useLanguage()
   const navigate = useNavigate()
   const project = projects.find(p => p.slug === 'portfolio')
-  
-  const [scrollProgress, setScrollProgress] = useState(0)
-  const [titleOpacity, setTitleOpacity] = useState(1)
 
   // Refs pour les éléments animés
   const headerRef = useRef(null)
@@ -184,32 +105,10 @@ function PortfolioProject() {
   const contentRef = useRef(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!project) {
       navigate('/')
     }
   }, [project, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const scrollY = window.scrollY
-        const windowHeight = window.innerHeight
-        const progress = Math.min(scrollY / windowHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
 
   useEffect(() => {
     const observerOptions = { threshold: 0.1 }
@@ -262,17 +161,12 @@ function PortfolioProject() {
       {/* Header standard */}
       <Header />
 
-      <ImageHero 
-        scrollProgress={scrollProgress} 
-        titleOpacity={titleOpacity} 
-        title="PORTFOLIO"
-        subtitle={language === 'fr' ? 'Design & Développement' : 'Design & Development'}
-      />
+      <ProjectOpener item={project} title="PORTFOLIO" />
 
       <main className="relative z-10 mt-[100vh] pt-48 pb-32 bg-black rounded-t-[3rem]">
         {/* Project Hero Header */}
         <section ref={headerRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-32">
-          <h2 className="fade-up-header opacity-0 text-sm font-mono text-gray-500 uppercase tracking-[0.3em] mb-8">
+          <h2 className="fade-up-header opacity-0 text-sm font-mono text-gray-400 uppercase tracking-[0.3em] mb-8">
             {language === 'fr' ? 'Présentation du Projet' : 'Project Overview'}
           </h2>
           <h1 className="fade-up-header opacity-0 text-5xl md:text-8xl font-light tracking-tighter leading-tight mb-12">
@@ -289,15 +183,15 @@ function PortfolioProject() {
         <section ref={metaRef} className="max-w-7xl mx-auto px-4 md:px-12 mb-48 border-t border-white/10 pt-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Year</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Year</p>
               <p className="text-lg font-light">2025</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Role</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Role</p>
               <p className="text-lg font-light">Design & Development</p>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Technologies</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Technologies</p>
               <div className="text-lg font-light space-y-1">
                 <p>React / Vite</p>
                 <p>Tailwind CSS</p>
@@ -305,7 +199,7 @@ function PortfolioProject() {
               </div>
             </div>
             <div className="fade-up-meta opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Links</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Links</p>
               <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="block text-lg font-light hover:underline decoration-1 underline-offset-4">
                 GitHub Repository
               </a>
@@ -319,7 +213,7 @@ function PortfolioProject() {
           {/* Section: Context */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             <div className="md:col-span-4">
-              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-500 uppercase tracking-[0.3em]">
+              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-400 uppercase tracking-[0.3em]">
                 Context
               </h2>
             </div>
@@ -341,7 +235,7 @@ function PortfolioProject() {
 
           {/* SECTION CARROUSEL D'OUTILS (IFRAMES) */}
           <div className="fade-up-content opacity-0 space-y-12">
-            <h3 className="text-sm font-mono text-gray-500 uppercase tracking-[0.3em]">
+            <h3 className="text-sm font-mono text-gray-400 uppercase tracking-[0.3em]">
               {language === 'fr' ? 'Outils et Technologies Interactifs' : 'Tools & Interactive Technologies'}
             </h3>
             <ToolsCarousel />
@@ -350,7 +244,7 @@ function PortfolioProject() {
           {/* Section: Implementation */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             <div className="md:col-span-4">
-              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-500 uppercase tracking-[0.3em]">
+              <h2 className="fade-up-content opacity-0 text-sm font-mono text-gray-400 uppercase tracking-[0.3em]">
                 Implementation
               </h2>
             </div>
@@ -377,15 +271,15 @@ function PortfolioProject() {
           {/* Credits Section */}
           <div className="border-t border-white/10 pt-12 flex flex-col md:flex-row justify-between gap-12">
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Design & Dev</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Design & Dev</p>
               <p className="text-lg font-light">William Peynichou</p>
             </div>
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Typography</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Typography</p>
               <p className="text-lg font-light">Inter / Mono</p>
             </div>
             <div className="fade-up-content opacity-0">
-              <h3 className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500 mb-4">Inspiration</h3>
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400 mb-4">Inspiration</p>
               <p className="text-lg font-light">Jon Howell / Minimalist Design</p>
             </div>
           </div>

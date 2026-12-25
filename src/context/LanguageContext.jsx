@@ -12,7 +12,7 @@ const translations = {
     },
     about: {
       title: 'About',
-      content: 'Data Scientist / AI Engineer (Harness & Inference Learning), passionate about software development and AI.'
+      content: 'AI Engineer and Data Scientist, passionate about software development and AI.'
     },
     projects: {
       title: 'My Projects',
@@ -32,7 +32,7 @@ const translations = {
       copyright: 'All rights reserved.'
     },
     codePresentation: {
-      role: 'Data Scientist / AI Engineer (Harness & Inference Learning)',
+      role: 'AI Engineer, inference systems and backend',
       experience: 'Experience',
       months: 'months',
       developer: 'Full stack developer'
@@ -48,7 +48,7 @@ const translations = {
     },
     about: {
       title: 'À propos',
-      content: 'Data Scientist / AI Engineer (Harness et Inference Learning), passionné de développement et d’intelligence artificielle.'
+      content: 'Ingénieur IA et Data Scientist, passionné de développement et d’intelligence artificielle.'
     },
     projects: {
       title: 'Mes Projets',
@@ -68,7 +68,7 @@ const translations = {
       copyright: 'Tous droits réservés.'
     },
     codePresentation: {
-      role: 'Data Scientist / AI Engineer (Harness et Inference Learning)',
+      role: 'Ingénieur IA, systèmes d’inférence et backend',
       experience: 'Expérience',
       months: 'mois',
       developer: 'Développeur full stack'

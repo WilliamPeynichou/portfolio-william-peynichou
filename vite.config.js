@@ -4,7 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   resolve: {
     alias: {
@@ -14,13 +14,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Syntaxe objet : Rollup garantit l'ordre d'initialisation des chunks
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
+        // Three.js n'a pas de chunk manuel : il reste dans celui de la scène 3D,
+        // chargé à la demande. Forcé à part, il embarquait React et partait sur toutes les pages.
+        manualChunks: isSsrBuild ? undefined : {
+          'vendor-react': ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'react-router-dom'],
         }
       }
     },
-    chunkSizeWarningLimit: 600
+    chunkSizeWarningLimit: 1100
   }
-})
+}))

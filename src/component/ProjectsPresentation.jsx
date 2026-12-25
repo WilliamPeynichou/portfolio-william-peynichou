@@ -1,78 +1,75 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
-import { featuredProjects } from '@/data/projects'
+import { featuredProjects, study } from '@/data/projects'
+import ProjectType from './ProjectType'
+import HarnessVisual from './visuals/HarnessVisual'
+import MemoryVisual from './visuals/MemoryVisual'
+import RaceVisual from './visuals/RaceVisual'
+import RagVisual from './visuals/RagVisual'
+import ResearchVisual from './visuals/ResearchVisual'
+import RoadVisual from './visuals/RoadVisual'
+import RugbyVisual from './visuals/RugbyVisual'
 
-function ProjectItem({ project, index, setHoveredProject, hoveredProject }) {
-  const isHovered = hoveredProject === project.id
+const visuals = {
+  'claake-code': HarnessVisual,
+  'rlm-harnesses': ResearchVisual,
+  'rugby-injury-predict': RugbyVisual,
+  fiscalia: RagVisual,
+  'at-ifit': RaceVisual,
+  'road-network': RoadVisual,
+  commis: MemoryVisual,
+}
+
+const [first, ...others] = featuredProjects
+const items = [first, study, ...others]
+
+function ProjectItem({ project, index }) {
+  const { language } = useLanguage()
+  const Visual = visuals[project.slug]
+  const proof = project.proof[language]
 
   return (
-    <Link
-      to={`/project/${project.slug}`}
-      className="group relative block border-t border-white/20 py-8 md:py-12 transition-colors hover:bg-white/5"
-      onMouseEnter={() => setHoveredProject(project.id)}
-      onMouseLeave={() => setHoveredProject(null)}
-    >
-      <div className="max-w-7xl mx-auto px-4 md:px-12 flex flex-col md:flex-row justify-between md:items-baseline gap-4">
-        {/* Title & Index */}
-        <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8 w-full md:w-auto">
-          <div className="flex items-center gap-4">
-            <span className="text-sm font-mono text-gray-500">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <h3 className={`text-3xl md:text-6xl font-light tracking-tight transition-all duration-500 ${isHovered ? 'translate-x-4 text-white' : 'text-gray-400'}`}>
-              {project.title}
-            </h3>
-          </div>
+    <li className="group relative border-t border-white/20 transition-colors hover:bg-white/5">
+      <div className="reveal max-w-7xl mx-auto px-4 md:px-12 py-12 md:py-16 grid lg:grid-cols-[1fr_25rem] gap-10 lg:gap-20 items-center">
+        <div>
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono text-gray-400">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <ProjectType item={project} />
+            <span>{project.year}</span>
+          </p>
+          <h3 className="mt-3 text-4xl md:text-6xl font-light tracking-tight lg:text-gray-400 transition-all duration-500 lg:group-hover:translate-x-4 lg:group-hover:text-white">
+            {project.href
+              ? <a href={project.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">{project.title}</a>
+              : <Link to={`/project/${project.slug}`} className="after:absolute after:inset-0">{project.title}</Link>}
+          </h3>
+          <p className="mt-5 max-w-xl text-lg md:text-xl font-light leading-relaxed text-gray-300">{project.summary[language]}</p>
+          <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
+            <span className="text-4xl font-light tabular-nums">{proof.value}</span>
+            <span className="text-gray-300">{proof.label}</span>
+          </p>
+          <p className="mt-6 text-sm text-gray-400">{project.technologies.slice(0, 6).join(' · ')}</p>
         </div>
-
-        {/* Desktop Metadata */}
-        <div className="hidden md:flex items-center gap-8 md:gap-16">
-          <span className="text-sm font-medium text-gray-500 uppercase tracking-widest">
-            {project.type}
-          </span>
-          <span className="text-sm font-mono text-gray-500">
-            {project.year}
-          </span>
+        <div className="relative z-10">
+          <Visual fr={language === 'fr'} />
         </div>
       </div>
-    </Link>
+    </li>
   )
 }
 
-export function ProjectsPresentation() {
+export default function ProjectsPresentation() {
   const { language } = useLanguage()
-  const [hoveredProject, setHoveredProject] = useState(null)
 
   return (
-    <section id="projets" className="relative min-h-screen bg-black text-white py-32 z-20">
-
-      {/* Header Section */}
-      <div className="max-w-7xl mx-auto px-4 md:px-12 mb-24">
-        <h2 className="text-sm font-mono text-gray-500 mb-4 uppercase tracking-wider">
-          {language === 'fr' ? 'Projets Sélectionnés' : 'Selected Works'}
-        </h2>
-        <p className="text-2xl md:text-3xl max-w-2xl font-light leading-relaxed text-gray-300">
-          {language === 'fr'
-            ? "Data Scientist / AI Engineer (Harness et Inference Learning) et passionné de développement et d’IA, je conçois des projets à la croisée de la donnée, du sport et du logiciel."
-            : "A Data Scientist / AI Engineer (Harness & Inference Learning) passionate about development and AI, building projects at the intersection of data, sport and software."}
-        </p>
-      </div>
-
-      {/* Projects List */}
-      <div className="w-full border-b border-white/20">
-        {featuredProjects.map((project, index) => (
-          <ProjectItem
-            key={project.id}
-            project={project}
-            index={index}
-            hoveredProject={hoveredProject}
-            setHoveredProject={setHoveredProject}
-          />
+    <section id="projets" className="scroll-mt-10 py-24 md:py-32">
+      <h2 className="max-w-7xl mx-auto px-4 md:px-12 mb-16 text-4xl md:text-6xl font-light tracking-tight">
+        {language === 'fr' ? 'Projets' : 'Projects'}
+      </h2>
+      <ol className="border-b border-white/20">
+        {items.map((project, index) => (
+          <ProjectItem key={project.id} project={project} index={index} />
         ))}
-      </div>
+      </ol>
     </section>
   )
 }
-
-export default ProjectsPresentation

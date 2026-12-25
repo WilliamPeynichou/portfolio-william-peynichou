@@ -1,79 +1,23 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
 import { projects } from '@/data/projects'
 import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
+import ProjectOpener from '@/component/ProjectOpener'
 import ImageModal from '@/component/ImageModal'
-
-const SCRAMBLE_CHARS = 'ABCDEFGYIJKLNOPQRSTUVWXYZ'
-
-function TitleOpener({ title, titleOpacity, subtitle }) {
-  const [displayText, setDisplayText] = useState(title)
-  const intervalRef = useRef(null)
-
-  const scramble = useCallback(() => {
-    let iteration = 0
-    clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setDisplayText(title.split('').map((char, index) => {
-        if (char === ' ') return ' '
-        if (index < iteration) return title[index]
-        return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
-      }).join(''))
-      if (iteration >= title.length) clearInterval(intervalRef.current)
-      iteration += 1 / 3
-    }, 30)
-  }, [title])
-
-  useEffect(() => {
-    scramble()
-    return () => clearInterval(intervalRef.current)
-  }, [scramble])
-
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center z-10" style={{ opacity: titleOpacity }}>
-      <h1
-        className="text-4xl md:text-8xl font-bold tracking-tighter text-white text-center leading-none cursor-default px-4"
-        style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
-        onMouseEnter={scramble}
-      >
-        {displayText}
-      </h1>
-      <p className="text-xl md:text-2xl text-white/70 font-light mt-4 text-center px-4">{subtitle}</p>
-    </div>
-  )
-}
 
 function RugbyInjuryPredict() {
   const { language } = useLanguage()
   const navigate = useNavigate()
-  const [titleOpacity, setTitleOpacity] = useState(1)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [selectedImage, setSelectedImage] = useState(null)
   const fr = language === 'fr'
 
   const project = projects.find(p => p.slug === 'rugby-injury-predict')
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     if (!project) navigate('/')
   }, [project, navigate])
-
-  useEffect(() => {
-    let rafId = null
-    const handleScroll = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(() => {
-        const progress = Math.min(window.scrollY / window.innerHeight, 1)
-        setScrollProgress(progress)
-        setTitleOpacity(Math.max(0, 1 - progress * 2))
-        rafId = null
-      })
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', handleScroll); if (rafId) cancelAnimationFrame(rafId) }
-  }, [])
 
   if (!project) return null
 
@@ -158,34 +102,21 @@ function RugbyInjuryPredict() {
     <div className="relative font-sans text-white bg-black">
       <Header />
 
-      <div className="fixed top-0 left-0 w-full h-full z-0 overflow-hidden bg-black">
-        <TitleOpener
-          title="RUGBYINJURYPREDICT"
-          titleOpacity={titleOpacity}
-          subtitle={fr ? 'Data science · risque de blessure par poste en Top 14' : 'Data science · injury risk by position in the Top 14'}
-        />
-        {scrollProgress < 0.5 && (
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        )}
-      </div>
+      <ProjectOpener item={project} title={'RUGBYINJURY\nPREDICT'} />
 
       <div className="relative z-10 mt-[100vh]">
         <div className="min-h-screen rounded-t-[3rem] bg-black pt-20 pb-20">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
+          <div role="main" className="max-w-7xl mx-auto px-4 md:px-12">
 
             <div className="mb-12">
-              <Link to="/" className="inline-flex items-center text-sm font-mono text-gray-500 hover:text-white transition-colors">
+              <Link to="/#projets" className="inline-flex items-center text-sm font-mono text-gray-400 hover:text-white transition-colors">
                 {fr ? '← Retour' : '← Back'}
               </Link>
             </div>
 
             <div className="mb-16">
               <h1 className="text-4xl md:text-8xl font-light tracking-tight mb-4 break-words">{project.title}</h1>
-              <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type}</p>
+              <p className="text-xl md:text-2xl text-gray-400 font-light">{project.type[language]}</p>
             </div>
 
             {/* Chiffres clés */}
@@ -193,7 +124,7 @@ function RugbyInjuryPredict() {
               {stats.map(s => (
                 <div key={s.label} className="flex flex-col gap-2 p-6 rounded-2xl border border-white/10 bg-white/5">
                   <p className="text-3xl md:text-4xl font-light">{s.value}</p>
-                  <p className="text-xs text-gray-500 font-mono uppercase tracking-widest">{s.label}</p>
+                  <p className="text-xs text-gray-400 font-mono uppercase tracking-widest">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -202,15 +133,15 @@ function RugbyInjuryPredict() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
               <div className="md:col-span-4 space-y-8">
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{fr ? 'Année' : 'Year'}</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{fr ? 'Année' : 'Year'}</h2>
                   <p className="text-lg">{project.year}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">{fr ? 'Statut' : 'Status'}</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">{fr ? 'Statut' : 'Status'}</h2>
                   <p className="text-lg">{fr ? "Étude de data science, à vocation d'évoluer en outil prédictif" : 'Data science study, meant to grow into a predictive tool'}</p>
                 </div>
                 <div>
-                  <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">Technologies</h3>
+                  <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">Technologies</h2>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map(tech => (
                       <span key={tech} className="px-3 py-1 bg-white/10 rounded-full text-sm">{tech}</span>
@@ -223,7 +154,7 @@ function RugbyInjuryPredict() {
                 </a>
               </div>
               <div className="md:col-span-8">
-                <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-6">{fr ? 'À propos' : 'About'}</h3>
+                <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-6">{fr ? 'À propos' : 'About'}</h2>
                 <p className="text-gray-300 leading-relaxed text-xl font-light whitespace-pre-line">
                   {project.description[language] || project.description.en}
                 </p>
@@ -232,10 +163,10 @@ function RugbyInjuryPredict() {
 
             {/* Pipeline */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {fr ? 'Pipeline de bout en bout' : 'End-to-end pipeline'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {fr ? 'Chaque couche est rejouable : re-parse depuis le lac brut, reconstruction depuis le staging, réentraînement depuis une table ML versionnée par hash'
                   : 'Every layer is replayable: re-parse from the raw lake, rebuild from staging, retrain from a hash-versioned ML table'}
               </p>
@@ -243,7 +174,7 @@ function RugbyInjuryPredict() {
                 {pipeline.map(item => (
                   <div key={item.k} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
                     <p className="text-sm font-semibold text-white">{item.k}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{item.v}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{item.v}</p>
                   </div>
                 ))}
               </div>
@@ -251,10 +182,10 @@ function RugbyInjuryPredict() {
 
             {/* Résultats */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {fr ? 'Résultats et limites honnêtes' : 'Results and honest limits'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {fr ? 'Test sur la saison 2024-2025 : 5 155 titularisations, 134 blessures · validation par saison uniquement'
                   : 'Test on the 2024-2025 season: 5,155 starts, 134 injuries · season-based validation only'}
               </p>
@@ -262,7 +193,7 @@ function RugbyInjuryPredict() {
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8 overflow-x-auto mb-10">
                 <table className="w-full text-sm font-mono">
                   <thead>
-                    <tr className="text-gray-500 text-left">
+                    <tr className="text-gray-400 text-left">
                       <th className="py-2 pr-4 font-normal">{fr ? 'Modèle' : 'Model'}</th>
                       <th className="py-2 pr-4 font-normal">Log-loss</th>
                       <th className="py-2 pr-4 font-normal">AUC</th>
@@ -293,10 +224,10 @@ function RugbyInjuryPredict() {
 
             {/* Erreurs */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-2">
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-2">
                 {fr ? 'Ce que j’ai appris des erreurs' : 'What I learned from mistakes'}
-              </h3>
-              <p className="text-gray-600 font-mono text-xs mb-10">
+              </h2>
+              <p className="text-gray-400 font-mono text-xs mb-10">
                 {fr ? 'Deux erreurs de méthode trouvées par des vérifications systématiques, corrigées et documentées'
                   : 'Two methodology errors caught by systematic checks, fixed and documented'}
               </p>
@@ -304,7 +235,7 @@ function RugbyInjuryPredict() {
                 {lessons.map(item => (
                   <div key={item.k} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
                     <p className="text-sm font-semibold text-white">{item.k}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{item.v}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{item.v}</p>
                   </div>
                 ))}
               </div>
@@ -312,7 +243,7 @@ function RugbyInjuryPredict() {
 
             {/* Gallery */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{fr ? 'Tableau de bord et méthodologie' : 'Dashboard and methodology'}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Tableau de bord et méthodologie' : 'Dashboard and methodology'}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {project.gallery.map((img, i) => (
                   <button key={i} type="button" onClick={() => setSelectedImage(img)}
@@ -325,12 +256,12 @@ function RugbyInjuryPredict() {
 
             {/* Compétences */}
             <div className="mb-24">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest mb-8">{fr ? 'Ce que ce projet démontre' : 'What this project demonstrates'}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest mb-8">{fr ? 'Ce que ce projet démontre' : 'What this project demonstrates'}</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {skills.map(q => (
                   <div key={q.k} className="flex flex-col gap-3 p-6 rounded-2xl border border-white/10 bg-white/5">
                     <p className="text-sm font-semibold text-white font-mono">{q.k}</p>
-                    <p className="text-xs text-gray-500 font-mono leading-relaxed">{q.v}</p>
+                    <p className="text-xs text-gray-400 font-mono leading-relaxed">{q.v}</p>
                   </div>
                 ))}
               </div>

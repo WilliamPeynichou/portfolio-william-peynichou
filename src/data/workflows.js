@@ -2,8 +2,12 @@ export const workflows = [
   {
     id: 'ai-code-pipeline',
     slug: 'ai-code-pipeline',
+    summary: {
+      fr: 'Une recherche qui retrouve les quelques passages de code utiles à un agent, au lieu de lui envoyer des fichiers entiers.',
+      en: 'A search that finds the few code passages an agent needs, instead of sending it whole files.',
+    },
     title: 'AI Code Pipeline',
-    type: 'AI Pipeline / Developer Tool',
+    type: { fr: 'Outil pour développeurs', en: 'Developer tool' },
     year: '2026',
     image: '/assets/profile.webp',
     githubUrl: 'https://github.com/WilliamPeynichou/ai-code-pipeline',
@@ -16,8 +20,12 @@ export const workflows = [
   {
     id: 'commis-ai',
     slug: 'commis-ai',
+    summary: {
+      fr: 'L’agent de Commis : il répond depuis sa base quand la demande ressemble à une recette connue, et n’appelle Claude que sinon.',
+      en: 'The agent behind Commis: it answers from its database when a request is close to a known recipe, and only calls Claude otherwise.',
+    },
     title: 'CommisAI',
-    type: 'Agentic RAG · Claude Haiku 4.5',
+    type: { fr: 'Agent IA · RAG', en: 'AI agent · RAG' },
     year: '2026',
     image: '/assets/profile.webp',
     liveLink: 'https://commis-frontend.vercel.app',
@@ -31,8 +39,12 @@ export const workflows = [
   {
     id: 'bot-veille-py',
     slug: 'bot-veille-py',
+    summary: {
+      fr: 'Un bot Discord qui lit l’actualité de quatre domaines et en publie un résumé chaque lundi.',
+      en: 'A Discord bot that reads the news in four fields and posts a summary every Monday.',
+    },
     title: 'BotVeillePy',
-    type: 'Automation & Scraping',
+    type: { fr: 'Automatisation', en: 'Automation' },
     year: '2025',
     image: '/assets/profile.webp',
     githubUrl: 'https://github.com/WilliamPeynichou/BotVeillePy',

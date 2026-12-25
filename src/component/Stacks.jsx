@@ -1,74 +1,97 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '@/context/useLanguage'
+import { profile, skillGroups } from '@/data/profile'
+import { projects } from '@/data/projects'
 
-function StackCard({ title, items }) {
-  return (
-    <div className="flex flex-col gap-6 p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-colors duration-500">
-      <h3 className="text-xl font-mono text-gray-400 uppercase tracking-widest border-b border-white/10 pb-4">
-        {title}
-      </h3>
-      <div className="flex flex-wrap gap-3">
-        {items.map((item, index) => (
-          <span 
-            key={index} 
-            className="px-4 py-2 rounded-full border border-white/20 bg-black/20 text-gray-300 text-sm hover:border-[#910aff] hover:text-white transition-colors cursor-default"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
+const PLACES = ['claake-code', 'rugby-injury-predict', 'fiscalia', 'at-ifit', 'road-network', 'commis', 'trouvetaboite', 'caisse-epargne', 'atelier', 'publication']
+const SHORT_NAMES = {
+  'caisse-epargne': { fr: 'Caisse d’Épargne', en: 'Caisse d’Épargne' },
+  atelier: { fr: 'L’Atelier', en: 'L’Atelier' },
+  publication: { fr: 'Étude Zenodo', en: 'Zenodo study' },
+}
+
+const place = (id, language) => {
+  const project = projects.find(item => item.slug === id)
+  return project
+    ? { name: project.title, to: `/project/${id}` }
+    : { name: SHORT_NAMES[id][language], to: `/#${id}` }
 }
 
 function Stacks() {
   const { language } = useLanguage()
-
-  const stacks = {
-    frontend: ["React", "Three.js", "Tailwind CSS", "Animate UI", "Figma", "Illustrator", "Lightroom", "Framer Motion"],
-    backend: ["Node.js", "Express", "Symfony", "PHP", "JavaScript", "MySQL", "RAG", "Chatbot", "API Rest"],
-    tools: ["Git", "GitHub", "Docker", "n8n", "Figma", "Cursor", "Postman", "Insomnia",],
-    learning: ["Rust", "TypeScript", "AI Agents"]
-  }
+  const fr = language === 'fr'
+  const [selected, setSelected] = useState('Python')
+  const label = skill => (typeof skill.name === 'string' ? skill.name : skill.name[language])
+  const key = skill => (typeof skill.name === 'string' ? skill.name : skill.name.en)
+  const active = skillGroups.flatMap(group => group.skills).find(skill => key(skill) === selected)
 
   return (
-    <section className="py-32 px-4 md:px-12 bg-black text-white relative overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#910aff] rounded-full mix-blend-screen filter blur-[150px] opacity-5 pointer-events-none" />
+    <section id="competences" className="scroll-mt-10 py-24 md:py-32 px-4 md:px-12">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="text-4xl md:text-6xl font-light tracking-tight">{fr ? 'Compétences' : 'Skills'}</h2>
+        <p className="mt-6 mb-16 max-w-xl text-lg md:text-xl font-light leading-relaxed text-gray-300">
+          {fr ? 'Choisissez une compétence pour voir où je l’ai utilisée.' : 'Pick a skill to see where I used it.'}
+        </p>
 
-      <div className="max-w-7xl mx-auto flex flex-col gap-16 relative z-10">
-        <div className="flex flex-col gap-6 max-w-2xl">
-          <h2 className="text-4xl md:text-6xl font-light tracking-tight">
-            {language === 'fr' ? 'Technologies & Outils' : 'Technologies & Tools'}
-          </h2>
-          <p className="text-xl text-gray-400 font-light leading-relaxed">
-            {language === 'fr' 
-              ? "Une sélection des outils et technologies que j'utilise pour créer des expériences numériques performantes et évolutives."
-              : "A selection of tools and technologies I use to create performant and scalable digital experiences."}
-          </p>
+        <div className="flex flex-col-reverse lg:grid lg:grid-cols-[1fr_20rem] gap-10 lg:gap-20 items-start">
+          <div className="w-full flex flex-col gap-10">
+            {skillGroups.map(group => (
+              <div key={group.title.en}>
+                <h3 className="mb-4 text-gray-400">{group.title[language]}</h3>
+                <div className="flex flex-wrap gap-2.5">
+                  {group.skills.map(skill => {
+                    const on = key(skill) === selected
+                    return (
+                      <button
+                        key={key(skill)}
+                        onClick={() => setSelected(key(skill))}
+                        onMouseEnter={() => setSelected(key(skill))}
+                        aria-pressed={on}
+                        className={`px-4 py-2 rounded-full border text-sm cursor-pointer transition-colors duration-300 ${on ? 'border-[#910aff] bg-[#910aff] text-white' : 'border-white/20 text-gray-300 hover:text-white'}`}
+                      >
+                        {label(skill)}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="sticky top-16 lg:top-28 z-10 w-full py-4 lg:py-0 bg-black">
+            <p className="mb-3 lg:mb-5 text-gray-400" aria-live="polite">
+              <span className="text-white">{label(active)}</span>{fr ? ', utilisé dans :' : ', used in:'}
+            </p>
+            <ul className="flex flex-wrap lg:flex-col gap-x-4 gap-y-1 lg:gap-y-2 text-lg lg:text-2xl font-light tracking-tight">
+              {PLACES.map(id => {
+                const { name, to } = place(id, language)
+                const used = active.usedIn.includes(id)
+                return (
+                  <li key={id} className={used ? '' : 'hidden lg:block'}>
+                    <Link
+                      to={to}
+                      tabIndex={used ? undefined : -1}
+                      aria-hidden={!used}
+                      className={`flex items-center gap-3 transition-all duration-300 ${used ? 'text-white hover:underline underline-offset-8' : 'text-white/40 pointer-events-none'}`}
+                    >
+                      <span className={`hidden lg:block w-2 h-2 rounded-full bg-[#910aff] transition-transform duration-300 ${used ? '' : 'scale-0'}`} />
+                      {name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <StackCard 
-            title={language === 'fr' ? 'Frontend & Creative' : 'Frontend & Creative'} 
-            items={stacks.frontend} 
-          />
-          <StackCard 
-            title={language === 'fr' ? 'Backend & Data' : 'Backend & Data'} 
-            items={stacks.backend} 
-          />
-          <StackCard 
-            title={language === 'fr' ? 'Outils & DevOps' : 'Tools & DevOps'} 
-            items={stacks.tools} 
-          />
-          <StackCard 
-            title={language === 'fr' ? 'En Apprentissage' : 'Currently Learning'} 
-            items={stacks.learning} 
-          />
-        </div>
+        <p className="mt-16 text-gray-400">
+          {fr ? 'La liste complète est dans le ' : 'The full list is in the '}
+          <a href={profile.cv[language]} download className="text-white underline underline-offset-4 hover:no-underline">CV (PDF)</a>.
+        </p>
       </div>
     </section>
   )
 }
 
 export default Stacks
-

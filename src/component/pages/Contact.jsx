@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useLanguage } from '@/context/useLanguage'
 import Header from '../layout/header'
 import Footer from '../layout/footer'
@@ -10,10 +10,6 @@ function Contact() {
     email: '',
     message: ''
   })
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -85,21 +81,21 @@ function Contact() {
           {/* Contact Info */}
           <div className="flex flex-col gap-16">
             <div className="flex flex-col gap-4">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.email}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.email}</h2>
               <a href="mailto:williampeynichou@gmail.com" className="text-2xl md:text-4xl hover:text-gray-400 transition-colors border-b border-transparent hover:border-gray-400 w-fit">
                 williampeynichou@gmail.com
               </a>
             </div>
 
             <div className="flex flex-col gap-4">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.phone}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.phone}</h2>
               <a href="tel:+33659257240" className="text-2xl md:text-4xl hover:text-gray-400 transition-colors border-b border-transparent hover:border-gray-400 w-fit">
                 +33 6 59 25 72 40
               </a>
             </div>
 
             <div className="flex flex-col gap-4">
-              <h3 className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.social}</h3>
+              <h2 className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.social}</h2>
               <div className="flex flex-col gap-2 text-xl">
                 <a href="https://www.linkedin.com/in/william-peynichou-b8b925180/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-400 transition-colors w-fit">LinkedIn</a>
                 <a href="https://github.com/WilliamPeynichou" target="_blank" rel="noopener noreferrer" className="hover:text-gray-400 transition-colors w-fit">GitHub</a>
@@ -111,7 +107,7 @@ function Contact() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.form.name}</label>
+              <label className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.form.name}</label>
               <input 
                 type="text" 
                 name="name"
@@ -124,7 +120,7 @@ function Contact() {
             </div>
             
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.form.email}</label>
+              <label className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.form.email}</label>
               <input 
                 type="email" 
                 name="email"
@@ -137,7 +133,7 @@ function Contact() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-mono text-gray-500 uppercase tracking-widest">{t.form.message}</label>
+              <label className="text-sm font-mono text-gray-400 uppercase tracking-widest">{t.form.message}</label>
               <textarea 
                 rows="4"
                 name="message"
