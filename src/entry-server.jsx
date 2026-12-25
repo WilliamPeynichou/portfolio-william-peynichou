@@ -21,4 +21,5 @@ export async function render(path) {
 export { projects, featuredProjects, archivedProjects } from './data/projects'
 export { workflows } from './data/workflows'
 export { veilleCategories } from './data/veille'
+export { vision, visionText } from './data/vision'
 export { profile, skillGroups } from './data/profile'

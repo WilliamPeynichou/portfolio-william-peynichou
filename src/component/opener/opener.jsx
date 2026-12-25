@@ -57,16 +57,20 @@ export default function Opener() {
       <Character />
 
       <div className="relative z-10 h-full max-w-7xl mx-auto px-4 md:px-12 pt-24 wide:pt-16 flex flex-col wide:justify-center">
-        <div className="max-w-xl flex flex-col items-start gap-4 wide:gap-6">
+        <div className="max-w-xl flat:max-w-md flex flex-col items-start gap-4 wide:gap-6 flat:gap-3">
           <p className="rise text-sm md:text-base text-gray-300">{t.current}</p>
-          <h1 className="rise-name text-5xl md:text-7xl xl:text-8xl font-light tracking-tighter leading-[0.95]">
+          <h1 className="rise-name text-5xl md:text-7xl xl:text-8xl flat:text-5xl font-light tracking-tighter leading-[0.95]">
             William<br />Peynichou
           </h1>
-          <p className="rise text-xl md:text-3xl font-light tracking-tight text-balance" style={{ '--i': 1 }}>{t.title}</p>
-          <p className="rise hidden sm:block text-lg font-light text-gray-300 leading-relaxed" style={{ '--i': 2 }}>{t.pitch}</p>
+          <p className="rise text-xl md:text-3xl flat:text-xl font-light tracking-tight text-balance" style={{ '--i': 1 }}>{t.title}</p>
+          <p className="rise hidden sm:block flat:hidden text-lg font-light text-gray-300 leading-relaxed" style={{ '--i': 2 }}>{t.pitch}</p>
           <div className="rise flex flex-wrap gap-3" style={{ '--i': 3 }}>
             <Link to="/#projets" className="px-5 sm:px-6 py-3 rounded-full bg-white text-black text-sm sm:text-base font-medium hover:bg-gray-200 transition-colors">
               {fr ? 'Voir les projets' : 'View projects'}
+            </Link>
+            {/* Petit écran : le lien du haut suffit, le personnage garde la place. */}
+            <Link to="/vision" className="short:hidden px-5 sm:px-6 py-3 rounded-full bg-[#910aff] text-sm sm:text-base font-medium hover:bg-[#7a00db] transition-colors">
+              {fr ? 'Ma vision' : 'My vision'}
             </Link>
             <a
               href={profile.cv[language]}
@@ -79,7 +83,7 @@ export default function Opener() {
           </div>
         </div>
 
-        <ul className="rise hidden wide:flex gap-10 mt-12" style={{ '--i': 4 }}>
+        <ul className="rise hidden wide:flex flat:hidden gap-10 mt-12" style={{ '--i': 4 }}>
           {t.proofs.map(proof => (
             <li key={proof.to}>
               <Link to={proof.to} className="group block max-w-[11rem]">

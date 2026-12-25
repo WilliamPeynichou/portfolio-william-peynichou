@@ -98,7 +98,7 @@ const breadcrumb = (items) => ({
 // Construction des pages
 // ---------------------------------------------------------------------------
 
-function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, veilleCategories }) {
+function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, veilleCategories, vision }) {
   const routes = []
 
   routes.push({
@@ -131,6 +131,33 @@ function buildRoutes({ projects, featuredProjects, archivedProjects, workflows, 
             name: p.title,
           })),
         },
+      ],
+    },
+  })
+
+  routes.push({
+    path: '/vision',
+    title: 'Ma vision de l’ingénierie | William Peynichou',
+    description: `${vision.fr.title}. Être un bon ingénieur demande d’être plus proche de l’humain que de la machine.`,
+    image: `${ORIGIN}/og-vision.jpg`,
+    type: 'article',
+    priority: '0.9',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          '@id': `${ORIGIN}/vision#article`,
+          headline: vision.fr.title,
+          url: `${ORIGIN}/vision`,
+          mainEntityOfPage: `${ORIGIN}/vision`,
+          image: `${ORIGIN}/og-vision.jpg`,
+          author: personRef,
+          publisher: personRef,
+          inLanguage: 'fr-FR',
+        },
+        breadcrumb([{ name: 'Accueil', path: '/' }, { name: 'Vision', path: '/vision' }]),
+        personNode,
       ],
     },
   })
@@ -375,7 +402,7 @@ ${urls}
 `
 }
 
-function llms({ featuredProjects, archivedProjects, workflows }) {
+function llms({ featuredProjects, archivedProjects, workflows, vision }) {
   const line = (p, base = 'project') => `- [${p.title}](${ORIGIN}/${base}/${p.slug}): ${p.type.fr}. ${firstSentence(p.description.fr, 220)}`
   return `# William Peynichou
 
@@ -403,6 +430,7 @@ ${workflows.map(w => line(w, 'workflow')).join('\n')}
 
 ## Pages
 
+- [Ma vision de l’ingénierie](${ORIGIN}/vision): ${vision.fr.title}.
 - [Veille & recommandations](${ORIGIN}/veille): comptes, chaînes et outils recommandés pour suivre l’IA et le développement.
 - [Contact](${ORIGIN}/contact)
 - [Description complète pour les LLM](${ORIGIN}/llms-full.txt)
@@ -413,7 +441,7 @@ ${archivedProjects.map(p => line(p)).join('\n')}
 `
 }
 
-function llmsFull({ projects, workflows, veilleCategories }) {
+function llmsFull({ projects, workflows, veilleCategories, vision, visionText }) {
   const block = (p, base) => `## ${p.title}
 
 - URL : ${ORIGIN}/${base}/${p.slug}
@@ -436,6 +464,10 @@ Contact : ${profile.email} · ${profile.github} · ${profile.linkedin}
 # Parcours
 
 ${fr.experiences.map(item => `## ${item.role}\n\n${item.place}, ${item.period}\n\n${item.points.map(point => `- ${point}`).join('\n')}`).join('\n\n')}
+
+# Vision
+
+${visionText(vision.fr)}
 
 # Projets
 

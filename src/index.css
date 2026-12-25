@@ -259,6 +259,33 @@
     animation: drive 5.6s linear infinite;
   }
 
+  /* Vision : une pièce remplacée par une autre, une tranche qui se détache, un bloc qui trouve sa place. */
+  .swap {
+    animation: swap 10s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0) * 1ms) infinite paused;
+  }
+
+  .visual-playing .swap {
+    animation-play-state: running;
+  }
+
+  .visual-on .part {
+    animation: part 0.9s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--d, 0) * 1ms) both;
+  }
+
+  .visual-on .part-chosen {
+    animation: part 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0) * 1ms) both, lit 0.4s ease-out calc(var(--d, 0) * 1ms) forwards;
+  }
+
+  .visual .slide {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+  }
+
+  .visual-on .slide {
+    animation: slide 1.2s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--d, 0) * 1ms) forwards;
+  }
+
   .visual .hit {
     transform-box: fill-box;
     transform-origin: center;
@@ -273,6 +300,26 @@
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
+    }
+
+    /* Phrases clés : le blanc avance dans le sens de la lecture. */
+    .sweep,
+    .sweep-stage {
+      view-timeline: --sweep;
+    }
+
+    .sweep > span,
+    .sweep-late > span {
+      color: transparent;
+      background: linear-gradient(90deg, white calc(100% - 4rem), transparent) no-repeat rgb(255 255 255 / 0.28);
+      background-clip: text;
+      animation: sweep linear both;
+      animation-timeline: --sweep;
+      animation-range: cover 18% cover 48%;
+    }
+
+    .sweep-late > span {
+      animation-range: contain 12% contain 72%;
     }
 
     .opener-title {
@@ -339,6 +386,25 @@
     stroke-dashoffset: 0;
   }
 
+  .visual .swap,
+  .visual .part,
+  .visual .slide {
+    animation: none;
+    transform: none;
+  }
+
+  .visual .swap-other {
+    opacity: 0;
+  }
+
+  .visual .part {
+    transform: translate(var(--x), var(--y));
+  }
+
+  .visual .part-chosen {
+    fill: var(--accent-purple);
+  }
+
   .visual .lit {
     fill: var(--accent-purple);
   }
@@ -346,6 +412,19 @@
 
 /* Sans JavaScript, les scènes se montrent terminées. */
 @media (scripting: none) {
+  .visual .pop,
+  .visual .fade {
+    opacity: 1;
+  }
+
+  .visual .draw {
+    stroke-dashoffset: 0;
+  }
+
+  .visual .slide {
+    transform: none;
+  }
+
   .typed,
   .paper-page,
   .versions {
@@ -406,6 +485,20 @@
   to { fill: var(--accent-purple); }
 }
 
+@keyframes swap {
+  0%, 42% { opacity: 1; transform: none; }
+  50%, 92% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes part {
+  to { transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes slide {
+  to { transform: none; }
+}
+
 @keyframes drive {
   from { offset-distance: 0%; }
   to { offset-distance: 100%; }
@@ -414,6 +507,11 @@
 @keyframes hit {
   from { opacity: 1; transform: scale(0.4); }
   to { opacity: 0; transform: scale(3); }
+}
+
+@keyframes sweep {
+  from { background-size: 0 100%; }
+  to { background-size: calc(100% + 4rem) 100%; }
 }
 
 @keyframes fade-out {

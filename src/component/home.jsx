@@ -5,6 +5,7 @@ import ProjectsPresentation from './ProjectsPresentation'
 import WorkflowSection from './WorkflowSection'
 import Stacks from './Stacks'
 import ProfileSection from './ProfileSection'
+import VisionSection from './VisionSection'
 import ExperienceSection from './ExperienceSection'
 import VeilleSection from './VeilleSection'
 import { PhotographySection, ArchivesSection } from './ExtraSections'
@@ -17,6 +18,7 @@ const Home = () => (
       {/* Le contenu passe par-dessus l'accueil, qui reste fixe derrière. */}
       <div className="relative z-10 mt-[100vh] rounded-t-[3rem] bg-black">
         <ProjectsPresentation />
+        <VisionSection />
         <ExperienceSection />
         <Stacks />
         <ProfileSection />

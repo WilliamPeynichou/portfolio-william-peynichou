@@ -8,6 +8,7 @@ import { workflows } from '@/data/workflows'
 const ORIGIN = 'https://williampeynichou.fr'
 
 const sectionPages = {
+  '/vision': { fr: ['Ma vision de l’ingénierie', 'La création est sûrement la compétence la plus importante de notre ère. Être un bon ingénieur demande d’être plus proche de l’humain que de la machine.'], en: ['My vision of engineering', 'Creation is surely the most important skill of our time. Being a good engineer means being closer to people than to the machine.'] },
   '/contact': { fr: ['Contact', 'Une idée de projet ? Contactez William Peynichou.'], en: ['Contact', 'Have a project in mind? Contact William Peynichou.'] },
   '/photography': { fr: ['Photographie', 'Galerie photo de William Peynichou.'], en: ['Photography', 'Photography gallery by William Peynichou.'] },
   '/veille': { fr: ['Veille & recommandations', 'Les créateurs, comptes, sites et outils que je suis sur le développement et l’IA.'], en: ['Insights & recommendations', 'The creators, accounts, sites and tools I follow on development and AI.'] },
@@ -42,7 +43,7 @@ export default function PageMetadata() {
     const url = `${ORIGIN}${pathname === '/' ? '/' : pathname}`
     const fullTitle = pathname === '/'
       ? `${profile.name} — ${profile[language].title} | Portfolio`
-      : `${title} — ${profile.name}`
+      : `${title} | ${profile.name}`
 
     document.title = fullTitle
     document.documentElement.lang = language

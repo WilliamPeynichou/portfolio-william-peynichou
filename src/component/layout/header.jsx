@@ -4,10 +4,14 @@ import { useLanguage } from '@/context/useLanguage'
 
 const links = [
   { to: '/#projets', fr: 'Projets', en: 'Projects' },
+  { to: '/vision', fr: 'Vision', en: 'Vision', marked: true },
   { to: '/#experience', fr: 'Parcours', en: 'Experience' },
   { to: '/#about', fr: 'CV', en: 'CV' },
   { to: '/#veille', fr: 'Veille', en: 'Insights' },
 ]
+
+// Point violet : la page à ne pas manquer.
+const Mark = () => <span aria-hidden="true" className="mr-2 size-1.5 rounded-full bg-[#9a28ff]" />
 
 function Header() {
   const { language, toggleLanguage, t } = useLanguage()
@@ -34,7 +38,8 @@ function Header() {
 
         <nav aria-label={fr ? 'Navigation principale' : 'Main navigation'} className="hidden md:flex items-center gap-1 lg:gap-3 text-sm uppercase tracking-wide">
           {links.map(link => (
-            <Link key={link.to} to={link.to} className="px-3 py-2 hover:text-gray-400 transition-colors">
+            <Link key={link.to} to={link.to} className="flex items-center px-3 py-2 hover:text-gray-400 transition-colors">
+              {link.marked && <Mark />}
               {link[language]}
             </Link>
           ))}
@@ -44,7 +49,12 @@ function Header() {
           </Link>
         </nav>
 
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex md:hidden items-center gap-3 min-[360px]:gap-4">
+          {/* Toujours à un seul geste, sans ouvrir le menu. */}
+          <Link to="/vision" onClick={closeMenu} className="flex items-center py-2 text-sm">
+            <Mark />
+            Vision
+          </Link>
           {languageButton}
           <button
             onClick={() => setIsMenuOpen(open => !open)}

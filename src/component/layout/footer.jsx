@@ -22,10 +22,10 @@ function Footer() {
           <h2 className="text-4xl md:text-5xl font-light">{content[language].title}</h2>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-12">
           <div className="flex flex-col gap-2">
-            <a href="mailto:williampeynichou@gmail.com" className="text-2xl md:text-4xl hover:text-gray-400 transition-colors">williampeynichou@gmail.com</a>
-            <a href="tel:+33659257240" className="text-2xl md:text-4xl hover:text-gray-400 transition-colors">+33 6 59 25 72 40</a>
+            <a href="mailto:williampeynichou@gmail.com" className="text-[min(1.5rem,6.5vw)] md:text-4xl hover:text-gray-400 transition-colors">williampeynichou@gmail.com</a>
+            <a href="tel:+33659257240" className="text-[min(1.5rem,6.5vw)] md:text-4xl hover:text-gray-400 transition-colors">+33 6 59 25 72 40</a>
           </div>
 
           <div className="flex gap-8 text-lg">
