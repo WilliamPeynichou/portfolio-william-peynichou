@@ -36,7 +36,7 @@ export const vision = {
       title: 'Les sciences humaines comme compétence technique',
       text: [
         'Pour bâtir ce type de systèmes, une solide culture technique ne suffit plus. Un ingénieur a aujourd’hui tout intérêt à développer une culture métier large et à s’ouvrir sérieusement aux sciences humaines et sociales. C’est presque un devoir.',
-        'Avant de devenir développeur, j’ai fait une licence de psychologie à l’Université de Bordeaux, de 2019 à 2022. Cette expérience nourrit ma réflexion sur la sociologie et l’anthropologie, et je suis aussi très attiré par les travaux de Jung. Je pense réellement que l’approche par l’humain est une nécessité en 2026.',
+        'Avant de devenir développeur, j’ai fait une licence de psychologie à l’Université de Bordeaux, de 2018 à 2021. Cette expérience nourrit ma réflexion sur la sociologie et l’anthropologie, et je suis aussi très attiré par les travaux de Jung. Je pense réellement que l’approche par l’humain est une nécessité en 2026.',
       ],
       items: [
         { name: 'L’art, la culture et le design', text: ' aiguisent le regard : ils apprennent à distinguer un programme simplement fonctionnel d’un produit cohérent, lisible et juste.' },
@@ -86,7 +86,7 @@ export const vision = {
       title: 'The humanities and social sciences as a technical skill',
       text: [
         'Solid technical knowledge is no longer enough to build this kind of system. Today, engineers have every reason to develop broad business knowledge and to take a serious interest in the humanities and social sciences. It is almost a duty.',
-        'Before becoming a developer, I studied psychology at the University of Bordeaux from 2019 to 2022, where I earned my bachelor’s degree. That experience feeds my thinking on sociology and anthropology, and I am also strongly drawn to the work of Carl Jung. I truly believe that a human-centered approach is a necessity in 2026.',
+        'Before becoming a developer, I studied psychology at the University of Bordeaux from 2018 to 2021, where I earned my bachelor’s degree. That experience feeds my thinking on sociology and anthropology, and I am also strongly drawn to the work of Carl Jung. I truly believe that a human-centered approach is a necessity in 2026.',
       ],
       items: [
         { name: 'Art, culture and design', text: ' sharpen the eye: they teach us to tell a merely functional program from a product that is coherent, clear and well judged.' },
