@@ -63,6 +63,7 @@ const personNode = {
   alumniOf: [
     { '@type': 'EducationalOrganization', name: 'La Plateforme' },
     { '@type': 'EducationalOrganization', name: 'ISCOD' },
+    { '@type': 'CollegeOrUniversity', name: 'Université de Bordeaux' },
   ],
   hasOccupation: {
     '@type': 'Occupation',
