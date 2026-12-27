@@ -31,7 +31,8 @@ function Header() {
 
   return (
     <>
-      <header className="site-header fixed top-0 left-0 w-full z-50 bg-black border-b border-white/10 text-white px-4 md:px-8 py-4 flex justify-between items-center">
+      {/* 99 % : sous un en-tête opaque, Chrome peut rogner un canvas qui défile et laisser un trou. */}
+      <header className="site-header fixed top-0 left-0 w-full z-50 bg-black/99 border-b border-white/10 text-white px-4 md:px-8 py-4 flex justify-between items-center">
         <Link to="/" onClick={closeMenu} className="text-xl font-bold tracking-tight">
           William
         </Link>

@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/useLanguage'
 import { figures } from '@/data/figures'
 import ProjectType from './ProjectType'
 import SceneBoundary from './SceneBoundary'
+import { useCovered } from './opener/useCovered'
 
 // Image de chaque figure, montrée avant la 3D et gardée si elle échoue.
 const posters = import.meta.glob('@/assets/figures/*.webp', { eager: true, import: 'default' })
@@ -71,10 +72,11 @@ function Figure({ slug, fr }) {
 // `figure` remplace la figure 3D habituelle.
 export default function ProjectOpener({ item, title, figure }) {
   const { language } = useLanguage()
+  const covered = useCovered()
   const lines = title.split('\n')
 
   return (
-    <section aria-label={item.title} className="fixed inset-0 z-0 overflow-hidden bg-black text-white flex flex-col wide:flex-row pt-20 wide:pt-14 pb-14 wide:pb-20 short:pb-12">
+    <section aria-label={item.title} className={`fixed inset-0 z-0 overflow-hidden bg-black text-white flex flex-col wide:flex-row pt-20 wide:pt-14 pb-14 wide:pb-20 short:pb-12 ${covered ? 'invisible' : ''}`}>
       <div className="opener-title flex flex-col items-start gap-3 wide:gap-6 short:gap-3 wide:justify-center px-4 md:px-12 wide:w-[42vw] wide:pr-0 xl:pl-[max(3rem,calc(50vw-37rem))]">
         <ProjectType item={item} />
         <p
