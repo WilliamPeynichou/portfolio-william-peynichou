@@ -6,6 +6,7 @@ import { profile } from '@/data/profile'
 import SceneBoundary from '@/component/SceneBoundary'
 import posterWide from '@/assets/hero-poster.webp'
 import posterTall from '@/assets/hero-poster-mobile.webp'
+import { useCovered } from './useCovered'
 
 const Scene = lazy(() => import('./background'))
 
@@ -51,9 +52,10 @@ export default function Opener() {
   const { language } = useLanguage()
   const fr = language === 'fr'
   const t = profile[language]
+  const covered = useCovered()
 
   return (
-    <section className="fixed inset-0 z-0 bg-black text-white">
+    <section className={`fixed inset-0 z-0 bg-black text-white ${covered ? 'invisible' : ''}`}>
       <Character />
 
       <div className="relative z-10 h-full max-w-7xl mx-auto px-4 md:px-12 pt-24 wide:pt-16 flex flex-col wide:justify-center">

@@ -8,6 +8,7 @@ import Footer from '@/component/layout/footer'
 import Header from '@/component/layout/header'
 import Diagram from '@/component/vision/Diagrams'
 import Imprint from '@/component/vision/Imprint'
+import { useCovered } from '@/component/opener/useCovered'
 
 const container = 'max-w-7xl mx-auto px-4 md:px-12'
 const screen = 'flex flex-col wide:flex-row wide:items-center'
@@ -58,6 +59,8 @@ function Vision() {
   const { title, intro, organic, code, people, end } = vision[language]
   const finale = useRef(null)
 
+  const covered = useCovered()
+
   // Fin : on part du circuit seul, on arrive à l'empreinte entière.
   const finaleLimit = useCallback(() => {
     const box = finale.current?.getBoundingClientRect() // vide pendant qu'on quitte la page
@@ -71,7 +74,7 @@ function Vision() {
       <Header />
 
       <main>
-        <section className={`fixed inset-0 z-0 overflow-hidden bg-black pt-20 pb-14 wide:pt-16 wide:pb-0 ${screen}`}>
+        <section className={`fixed inset-0 z-0 overflow-hidden bg-black pt-20 pb-14 wide:pt-16 wide:pb-0 ${screen} ${covered ? 'invisible' : ''}`}>
           <div className={`opener-title ${column} xl:pl-[max(3rem,calc(50vw-37rem))]`}>
             <p className="rise inline-block rounded-full border border-white/40 px-3 py-1 text-sm">{fr ? 'Ma vision' : 'My vision'}</p>
             <h1 className="rise-name mt-5 wide:mt-8 short:mt-3 text-[min(11.4vw,6.6vh)] wide:text-[min(6vw,11.2vh)] font-light tracking-tighter leading-[1.02] text-balance">{title}</h1>
